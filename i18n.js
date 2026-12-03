@@ -36,7 +36,7 @@
     'UGC creators': 'UGC达人',
     'Start': '开始',
     'Launch': '上线',
-    '11 on the roster': '达人库共11位',
+    '12 on the roster': '达人库共12位',
 
     // home V4: market entry partner (Chinese copy follows the CN version of the brand SOP)
     'Two options': '两种方式',
@@ -90,7 +90,7 @@
     'Ads <span class="pill">Our core work</span>': '广告 <span class="pill">我们的核心工作</span>',
     'Our European creators<span class="dot">.</span>': '我们的欧洲创作者<span class="dot">。</span>',
     'Every creator has a profile with photos and videos. You choose, we coordinate.': '每位创作者都有包含照片和视频的个人页面。您来挑选，我们来协调。',
-    'See all 11 creators': '查看全部11位创作者',
+    'See all 12 creators': '查看全部12位创作者',
 
     // home V4: option 2, connect and access
     'Exclusive access to Temu and TikTok Shop<span class="dot">.</span>': '通过专属合作伙伴对接 Temu 和 TikTok Shop<span class="dot">。</span>',
@@ -258,6 +258,7 @@
     'Sports': '运动',
     'Travel': '旅行',
     'Family': '家庭',
+    'Wellness': '健康生活',
     // origin and spoken languages
     'Germany': '德国',
     'Switzerland &amp; Ukraine': '瑞士与乌克兰',
@@ -293,6 +294,8 @@
       '来自格鲁吉亚的UGC达人，专注美妆、护肤、彩妆、时尚和家居内容，善于真正站在目标受众的角度创作。每条内容都先建立信任，再带来销量。',
     'UGC creator living in Switzerland, right at the border of Constance, Germany with a second home in the Allgäu, a region in the alps of southern Germany. Focuses on beauty and skincare and films product showcases and hauls, try on and styling videos, mini vlogs, and voiceovers. Family content is possible too, with a young son whose face stays off camera. A background in international management and years in consulting and HR keep every video close to the brief. With the lake and the mountains right outside the door, outdoor content works in every season.':
       '居住在瑞士、紧邻德国康斯坦茨边境的UGC达人，在德国南部阿尔卑斯山区的阿尔高地区还有第二个住所。专注美妆护肤，拍摄产品展示与好物分享、试穿与穿搭视频、迷你Vlog和配音。也可以拍摄家庭内容，年幼的儿子可以出镜但不露脸。国际管理专业背景，加上多年咨询与人力资源工作经验，让每条视频都紧扣需求。湖泊和山脉就在家门口，一年四季都能拍户外内容。',
+    'UGC creator, hair and makeup artist and founder of the matcha brand Meachy Matcha, based in Hamburg. Over ten years in the beauty and fashion industry bring a professional eye for styling, aesthetics and visual content. Films lifestyle content around wellness and everyday rituals: slow mornings, pilates and yoga, matcha recipes, events and travel. Turns the things she genuinely enjoys into content that feels personal and natural.':
+      '常驻汉堡的UGC达人，同时是发型化妆师，也是抹茶品牌Meachy Matcha的创始人。十多年美妆与时尚行业经验，带来专业的造型、审美和视觉内容眼光。拍摄围绕健康生活与日常仪式感的生活方式内容：慢节奏的早晨、普拉提和瑜伽、抹茶食谱、活动和旅行。把自己真正喜欢的事情变成真实自然、有个人温度的内容。',
 
     // profile pages
     '← All creators': '← 全部达人',

@@ -738,6 +738,8 @@ video:-webkit-full-screen{object-fit:contain !important; transform:none !importa
 .pgrid--even{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; columns:auto}
 .pgrid--even .ptile{margin:0}
 @media (max-width:560px){ .pgrid--even{grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px} }
+.pgrid--two{grid-template-columns:repeat(2,minmax(0,1fr)); max-width:calc((100% - 24px) / 3 * 2 + 12px)}
+@media (max-width:560px){ .pgrid--two{max-width:none} }
 
 .lightbox{padding:0; border:0; margin:0; width:100vw; height:100svh; max-width:100vw; max-height:100svh; background:rgba(30,27,24,.96); color:var(--rice)}
 .lightbox[open]{display:flex; align-items:center; justify-content:center}
