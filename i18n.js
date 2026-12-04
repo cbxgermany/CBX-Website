@@ -18,6 +18,9 @@
     'Let\'s talk<span class="dot">.</span>': '我们聊聊<span class="dot">。</span>',
     'Scan with WeChat to add us': '用微信扫码添加我们',
     'China': '中国',
+    'Asia': '亚洲',
+    'Asia → DE / EU': '亚洲 → 德国 / 欧洲',
+    '<span class="voy__from-sub">China, Korea, Japan</span>Asia': '<span class="voy__from-sub">中国、韩国、日本</span>亚洲',
     'Europe': '欧洲',
     'CN': '中国',
     'EU': '欧洲',
@@ -45,7 +48,7 @@
     'Contact us': '联系我们',
     'Option 1: Build &amp; Grow': '方式一：Build &amp; Grow',
     'Option 2: Connect &amp; Access': '方式二：Connect &amp; Access',
-    'China to Europe': '从中国到欧洲',
+    'Asia to Europe': '从亚洲到欧洲',
     'CBX Germany, back to top': 'CBX Germany，返回顶部',
     'Email': '邮箱',
     'WeChat': '微信',
@@ -63,7 +66,7 @@
 
     // home V4: two options
     'Where does your brand stand today<span class="dot">?</span>': '您的品牌今天处在哪个阶段<span class="dot">？</span>',
-    'Smaller brands want to find out first if there is demand for their products in Europe. Larger brands are already strong in China and ready to enter Europe right away. In the first call we find out together which option fits.': '中小品牌希望先了解自己的产品在欧洲是否有市场需求；较大的品牌在中国已经很强，准备直接进入欧洲。在第一次沟通中，我们会和您一起确定哪一种方式适合您的品牌。',
+    'Smaller brands want to find out first if there is demand for their products in Europe. Larger brands are already strong in their home market and ready to enter Europe right away. In the first call we find out together which option fits.': '中小品牌希望先了解自己的产品在欧洲是否有市场需求；较大的品牌在本土市场已经很强，准备直接进入欧洲。在第一次沟通中，我们会和您一起确定哪一种方式适合您的品牌。',
     'Option 1': '方式一',
     'Option 2': '方式二',
     'For smaller brands': '适合中小品牌',
@@ -74,12 +77,12 @@
     'Cost': '费用',
     'After': '之后',
     'Benefit': '优势',
-    'Small and mid sized Chinese brands with traction on Tmall, Douyin, Xiaohongshu or TikTok Shop. No big corporations or listed groups.': '在天猫、抖音、小红书或 TikTok Shop 上有成绩的中国中小品牌，不是大型集团或上市公司。',
+    'Small and mid sized Asian brands with traction on platforms like Tmall, Douyin, Xiaohongshu, Coupang, Olive Young, Rakuten or TikTok Shop. No big corporations or listed groups.': '在天猫、抖音、小红书、Coupang、Olive Young、乐天或 TikTok Shop 等平台上有成绩的亚洲中小品牌，不是大型集团或上市公司。',
     'A 3 week pilot with a landing page, ads, pixel tracking and a clear report on demand in Europe.': '3周试点：落地页、广告、像素追踪，以及关于欧洲需求的清晰报告。',
     'The pilot is free of charge. The ad budget is paid by the brand.': '试点服务由 CBX Germany 免费提供，广告预算由品牌自行承担。',
     'With good results we plan the next steps together, and Option 2 opens up later.': '结果良好时，我们一起规划下一步，之后可进入方式二。',
     'Exclusive access to Temu and TikTok Shop, with warehouse, fulfillment and compliance partners.': '通过专属合作伙伴对接 Temu 和 TikTok Shop，并配备仓储、履约和合规伙伴。',
-    'Larger Chinese brands with strong sales in China, ready to invest in Europe now, with products at fair prices.': '在中国销售强劲、准备好现在投入欧洲市场、产品价格合理的中国较大品牌。',
+    'Larger Asian brands with strong sales in their home market, ready to invest in Europe now, with products at fair prices.': '在本土市场销售强劲、准备好现在投入欧洲市场、产品价格合理的亚洲较大品牌。',
     'Connection to our exclusive Temu and TikTok Shop partners, a dedicated agent and a direct line to the Head of Europe, plus warehouse, fulfillment and compliance partners.': '对接我们在 Temu 和 TikTok Shop 的专属合作伙伴、专属对接人、直通欧洲负责人，以及仓储、履约和合规伙伴。',
     'An exclusive contract and support that a normal sign up does not get.': '普通入驻无法获得的独家合同和支持。',
     'A one time introduction fee, on request.': '一次性引荐费，价格面议。',
@@ -148,7 +151,7 @@
     'Founders, creators and partners': '创始人、创作者和合作伙伴',
     'Market': '市场',
     'All of Europe': '全欧洲',
-    'CBX Germany is a European growth and market access partner for Chinese brands. We do the work ourselves instead of only giving advice: we build landing pages and stores, create ads and work with European creators.': 'CBX Germany 是为中国品牌服务的欧洲增长与市场准入合作伙伴。我们亲自执行，而不只是提供建议：我们搭建落地页和店铺、制作广告并与欧洲创作者合作。',
+    'CBX Germany is a European growth and market access partner for Asian brands. We do the work ourselves instead of only giving advice: we build landing pages and stores, create ads and work with European creators.': 'CBX Germany 是为亚洲品牌服务的欧洲增长与市场准入合作伙伴。我们亲自执行，而不只是提供建议：我们搭建落地页和店铺、制作广告并与欧洲创作者合作。',
     'For every brand, small or large, we use our personal network in the Temu and TikTok ecosystem and our service partners. Our team is based in Germany and works with creators and service partners across Europe. Before CBX Germany, our founders ran agencies in a niche close to influencer marketing.': '无论品牌大小，我们都借助在 Temu 和 TikTok 生态中的个人人脉以及我们的服务伙伴。我们的团队常驻德国，与欧洲各地的创作者和服务伙伴合作。创办 CBX Germany 之前，我们的创始人经营过与网红营销相近细分领域的代理公司。',
     'Why brands work with us': '品牌为什么选择我们',
     'The pilot service is free.': '试点服务免费。',
@@ -164,6 +167,8 @@
 
     // home V4: FAQ
     'What brands ask first<span class="dot">.</span>': '品牌方最先问的问题<span class="dot">。</span>',
+    'Do you only work with Chinese brands?': '你们只和中国品牌合作吗？',
+    'No. We work with brands from across Asia, for example from China, South Korea and Japan. What matters is a good product and the will to grow in Europe.': '不是。我们与来自亚洲各地的品牌合作，例如中国、韩国和日本。关键是产品好，并且有在欧洲发展的意愿。',
     'Which option fits my brand?': '哪种方式适合我的品牌？',
     'Smaller brands start with Option 1. Larger brands that are ready for Europe go with Option 2. We decide together in the first call.': '中小品牌从方式一开始。准备好进入欧洲的较大品牌选择方式二。我们会在第一次沟通中一起决定。',
     'Is the pilot test really free?': '试点测试真的免费吗？',
@@ -192,7 +197,7 @@
 
     // home V5: ads first, full package
     'Full package': '全套服务',
-    'CBX Germany brings Chinese brands to Europe. We run your ads with European creators and connect you with Temu, TikTok Shop and the right partners in Germany.': 'CBX Germany 把中国品牌带到欧洲。我们与欧洲创作者一起为您投放广告，并为您对接 Temu、TikTok Shop 以及德国的合适伙伴。',
+    'CBX Germany brings Asian brands to Europe, from China, Korea, Japan and beyond. We run your ads with European creators and connect you with Temu, TikTok Shop and the right partners in Germany.': 'CBX Germany 把来自中国、韩国、日本及亚洲各地的品牌带到欧洲。我们与欧洲创作者一起为您投放广告，并为您对接 Temu、TikTok Shop 以及德国的合适伙伴。',
     'We run your ads in Europe<span class="dot">.</span>': '我们在欧洲为您投放广告<span class="dot">。</span>',
     'Ads are our core work. Our team creates, launches and optimizes your campaigns on Meta and TikTok, with European creators in front of the camera.': '广告是我们的核心工作。我们的团队在 Meta 和 TikTok 上为您制作、投放并优化广告，由欧洲创作者出镜。',
     'Create': '制作',
@@ -363,7 +368,7 @@
   ];
 
   var TITLES = {
-    'CBX Germany · Market entry partner for Chinese brands in Europe': 'CBX Germany · 中国品牌的欧洲市场准入合作伙伴',
+    'CBX Germany · Market entry partner for Asian brands in Europe': 'CBX Germany · 亚洲品牌的欧洲市场准入合作伙伴',
     'Our UGC Creators · CBX Germany': '我们的UGC达人 · CBX Germany',
     'Page not found · CBX Germany': '页面不存在 · CBX Germany',
     'Legal Notice · CBX Germany': '法律声明 · CBX Germany',

@@ -261,6 +261,7 @@ html[lang^="zh"] :is(.subhead,.opt__claim,.flow h4,.gets h4,.eco__k,.pack__grid 
 .voy__city--from{transform:translate(20px,-50%)}
 .voy__city--to{transform:translate(calc(-100% - 20px),-50%); padding:5px 12px 7px; border-radius:999px; background:#25211D}
 html[lang^="zh"] .voy__city{font-weight:500}
+.voy__from-sub{position:absolute; left:0; bottom:100%; margin-bottom:9px; font-family:var(--f-sans); font-size:13px; font-weight:500; line-height:1.2; color:#CFC8BC}
 
 .voy__route{color:inherit; text-decoration:none}
 .voy__name{position:absolute; display:grid; gap:5px; transform:translate(22px,-50%); white-space:nowrap}
@@ -311,6 +312,7 @@ html[lang^="zh"] .voy__city{font-weight:500}
 
   .voy__city{font-size:17px}
   .voy__city--from{transform:translate(-50%,14px)}
+  .voy__from-sub{left:50%; bottom:auto; top:100%; margin:6px 0 0; transform:translateX(-50%); font-size:11.5px}
   .voy__city--to{transform:translate(-78%,calc(-100% - 14px))}
   .voy__route{display:block; padding:22px 22px 24px; border-top:1px solid rgba(241,240,235,.16)}
   .voy__name,.voy__route--connect .voy__name{position:static; transform:none}
