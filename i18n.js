@@ -38,6 +38,9 @@
     'CTR': 'CTR',
     'ROAS': 'ROAS',
 
+    // mobile region switch (2026-12-09)
+    'For Europe': '欧洲版',
+
     // asia: compare (2026-12-08)
     "Ad copy written for Europe": "为欧洲市场撰写的广告文案",
     "One partner instead of several offers<span class=\"dot\">.</span>": "一个合作伙伴，胜过多份报价<span class=\"dot\">。</span>",
