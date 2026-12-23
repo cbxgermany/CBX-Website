@@ -354,5 +354,9 @@
     if (reduced.matches && preview) video.pause();
   });
   controls();
-  if (!reduced.matches && !navigator.connection?.saveData) autoplay();
+  /* The autoplay attribute starts the film even if this file never arrives. Here it is only called off. */
+  if (reduced.matches || navigator.connection?.saveData) {
+    video.autoplay = false;
+    video.pause();
+  } else autoplay();
 })();
