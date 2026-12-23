@@ -90,53 +90,6 @@
     reveals.forEach(function (el) { io.observe(el); });
   }
 
-  /* ---------- film: poster + play button, native controls once started ---------- */
-  var film = document.querySelector('[data-film]');
-  if (film) {
-    var video = film.querySelector('video');
-    var playBtn = film.querySelector('.play');
-    video.addEventListener('ended', function () {
-      film.classList.remove('is-started');
-      video.controls = false;
-      video.load();
-    });
-    var startFilm = function () {
-      film.classList.add('is-started');
-      video.controls = true;
-      video.muted = false;
-      var p = video.play();
-      if (p && p.catch) p.catch(function () { /* blocked: native controls stay visible */ });
-    };
-    playBtn.addEventListener('click', startFilm);
-
-    /* option picker: each option has its own video, switching resets to the poster */
-    var picks = film.querySelectorAll('.pick__opt');
-    var names = film.querySelectorAll("[data-watch-name]");
-    picks.forEach(function (btn, idx) {
-      btn.addEventListener('click', function () {
-        if (btn.classList.contains('is-on')) return;
-        picks.forEach(function (b) {
-          b.classList.toggle('is-on', b === btn);
-          b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
-        });
-        var wasPlaying = film.classList.contains('is-started');
-        video.pause();
-        video.poster = btn.getAttribute('data-poster');
-        video.src = btn.getAttribute('data-src');
-        names.forEach(function (n) { n.hidden = n.getAttribute("data-watch-name") !== String(idx); });
-        if (wasPlaying) startFilm();
-        else { video.controls = false; video.load(); }
-      });
-    });
-    document.querySelectorAll('[data-play-film]').forEach(function (b) {
-      b.addEventListener('click', function (e) {
-        e.preventDefault();
-        film.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
-        startFilm();
-      });
-    });
-  }
-
   /* ---------- silent ad clips: play only while they are on screen ---------- */
   var clips = document.querySelectorAll('video[data-autoplay]');
   if (clips.length && hasIO && !reduceMotion) {
@@ -324,4 +277,61 @@
       b.addEventListener('click', function () { dlg.close(); });
     });
   });
+})();
+
+/* Autoplay a silent preview. A deliberate click restarts the entire narrated film. */
+(() => {
+  const film = document.querySelector('.brand-film');
+  if (!film) return;
+  const video = film.querySelector('video');
+  const sound = film.querySelector('.brand-film__sound');
+  const pause = film.querySelector('.brand-film__pause');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let preview = true;
+
+  function captions() {
+    const german = document.documentElement.lang === 'de';
+    for (const track of video.textTracks) {
+      track.mode = german && track.language === 'de' ? 'showing' : 'disabled';
+    }
+  }
+  captions();
+  document.addEventListener('cbx:lang', captions);
+
+  function controls() {
+    video.controls = !preview || video.paused;
+    pause.hidden = video.paused || !preview;
+    sound.hidden = !preview && !video.ended;
+  }
+  async function start() {
+    try { await video.play(); }
+    catch { video.controls = true; sound.hidden = false; }
+  }
+  pause.addEventListener('click', () => {
+    video.pause();
+    video.focus({preventScroll:true});
+  });
+  video.addEventListener('click', () => {
+    if (preview && !video.controls) sound.click();
+  });
+  sound.addEventListener('click', () => {
+    preview = false;
+    video.currentTime = 0;
+    video.muted = false;
+    video.controls = true;
+    video.focus({preventScroll:true});
+    start();
+  });
+  video.addEventListener('play', controls);
+  video.addEventListener('pause', controls);
+  video.addEventListener('ended', controls);
+  video.addEventListener('volumechange', () => {
+    if (!video.muted) preview = false;
+    controls();
+  });
+  reduced.addEventListener('change', () => {
+    if (reduced.matches && preview) video.pause();
+  });
+  controls();
+  if (!reduced.matches && !navigator.connection?.saveData) start();
 })();

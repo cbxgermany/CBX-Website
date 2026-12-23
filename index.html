@@ -2,20 +2,23 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<script>try{if(localStorage.getItem("cbx-lang-eu")==="de"){document.documentElement.classList.add("i18n-pending");setTimeout(function(){document.documentElement.classList.remove("i18n-pending")},2500)}}catch(e){}</script>
+<script>try{if(localStorage.getItem("cbx-lang-eu")==="de")location.replace("/de/"+location.hash)}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CBX Germany · Meta and TikTok Ads for European brands in Germany</title>
-<meta name="description" content="CBX Germany is a performance marketing team for Meta and TikTok Ads. We run and scale ads for European brands, starting in Germany, with UGC creators as a bonus and a free 3 week test to start.">
+<title>Meta and TikTok Ads for brands entering Germany · CBX Germany</title>
+<meta name="description" content="We plan and manage Meta and TikTok ads for consumer brands entering Germany and Europe. We track sales, optimize ad spend and help brands prepare for retail.">
 <meta name="keywords" content="CBX Germany, Meta Ads Germany, UGC creators Germany, European brands Germany, German market entry, Facebook ads Germany, Instagram ads Germany">
-<meta name="theme-color" content="#F1F0EB">
+<meta name="theme-color" content="#1C3334">
 <link rel="canonical" href="https://www.cbxgermany.de/">
+<link rel="alternate" hreflang="en" href="https://www.cbxgermany.de/">
+<link rel="alternate" hreflang="de" href="https://www.cbxgermany.de/de/">
+<link rel="alternate" hreflang="x-default" href="https://www.cbxgermany.de/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="CBX Germany">
-<meta property="og:title" content="CBX Germany · Meta and TikTok Ads for European brands in Germany">
-<meta property="og:description" content="Meta and TikTok Ads that sell, starting in Germany. Start with a free 3 week test.">
+<meta property="og:title" content="Meta and TikTok Ads for brands entering Germany · CBX Germany">
+<meta property="og:description" content="We plan and manage Meta and TikTok ads for consumer brands entering Germany and Europe. We track sales, optimize ad spend and help brands prepare for retail.">
 <meta property="og:image" content="https://www.cbxgermany.de/assets/og-square.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="1200">
@@ -23,17 +26,14 @@
 <meta property="og:url" content="https://www.cbxgermany.de/">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="CBX Germany · Meta and TikTok Ads for European brands in Germany">
-<meta name="twitter:description" content="Meta and TikTok Ads that sell, starting in Germany. Start with a free 3 week test.">
+<meta name="twitter:title" content="Meta and TikTok Ads for brands entering Germany · CBX Germany">
+<meta name="twitter:description" content="We plan and manage Meta and TikTok ads for consumer brands entering Germany and Europe. We track sales, optimize ad spend and help brands prepare for retail.">
 <meta name="twitter:image" content="https://www.cbxgermany.de/assets/og-square.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..500&amp;family=Hanken+Grotesk:wght@400;500;600&amp;display=swap">
 <link rel="stylesheet" href="styles.css">
 <script src="i18n-de.js" defer></script>
 <script src="script.js" defer></script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Organization","name":"CBX Germany","url":"https://www.cbxgermany.de/","email":"info@cbxgermany.de","logo":"https://www.cbxgermany.de/apple-touch-icon.png","description":"CBX Germany is a performance marketing team that runs and scales Meta and TikTok Ads for European brands, starting in Germany, with UGC creators from its own network as a bonus."}
+{"@context":"https://schema.org","@type":"Organization","name":"CBX Germany","url":"https://www.cbxgermany.de/","email":"info@cbxgermany.de","logo":"https://www.cbxgermany.de/apple-touch-icon.png","description":"We plan and manage Meta and TikTok ads for consumer brands entering Germany and Europe. We track sales, optimize ad spend and help brands prepare for retail."}
 </script>
 </head>
 <body>
@@ -41,15 +41,15 @@
 
 <header class="nav">
   <div class="wrap nav__inner">
-    <a class="logo" href="index.html" aria-label="CBX Germany, home">
+    <a class="logo" href="/" aria-label="CBX Germany, home">
       <span class="logo__word">CBX</span>
       <span class="logo__sub">Germany</span>
     </a>
     <nav class="nav__right" aria-label="Main">
-      <a class="nav__link" href="index.html" aria-current="page">Europe</a>
+      <a class="nav__link" href="/" aria-current="page">Europe</a>
       <a class="nav__link" href="asia.html">Asia</a>
       <a class="nav__link" href="creators.html">UGC creators</a>
-      <button class="lang-toggle" type="button" data-lang-toggle aria-label="Sprache auf Deutsch umstellen" lang="de">DE</button>
+      <a class="lang-toggle" href="/de/" hreflang="de" data-lang-toggle aria-label="Sprache auf Deutsch umstellen" lang="de">DE</a>
       <a class="region-switch" href="asia.html">Asia</a>
       <a class="btn btn--solid btn--sm" href="#contact">Contact us</a>
       <button class="burger" type="button" aria-controls="menu" aria-expanded="false" aria-label="Open menu"><span></span></button>
@@ -57,13 +57,12 @@
   </div>
 </header>
 <div class="menu" id="menu">
-  <a href="index.html" aria-current="page">Europe</a>
+  <a href="/" aria-current="page">Europe</a>
   <a href="asia.html">Asia</a>
   <a href="#services">What we do</a>
   <a href="#ads">Meta and TikTok Ads</a>
   <a href="#creatives">Creatives</a>
-  <a href="#test">The 3 week test</a>
-  <a href="#next">After the test</a>
+  <a href="#retail">Retail expansion</a>
   <a href="#faq">FAQ</a>
   <a href="creators.html">UGC creators</a>
   <a href="#contact">Contact</a>
@@ -75,88 +74,73 @@
 
 <main id="main">
 
-  <!-- HERO -->
-  <section class="hero4 eu-hero scene scene--base" id="top" aria-labelledby="hero-title">
+  <section class="eu-hero scene scene--base" id="top" aria-labelledby="hero-title">
     <div class="wrap">
-      <div class="eu-hero__grid" data-film>
+      <div class="eu-hero__grid">
         <div class="eu-hero__text">
-          <p class="label europe__eyebrow">Performance marketing and growth for European brands</p>
-          <h1 class="display rw" id="hero-title">Meta and TikTok Ads that sell<span class="dot">.</span></h1>
-          <p class="lead">We run your Meta and TikTok Ads in Germany, from the first ad to scaling the ones that sell. Start with a free 3 week test and see the results.</p>
+          <p class="eu-hero__for">Performance marketing for consumer brands</p>
+          <h1 class="display" id="hero-title">Meta and TikTok Ads that sell.</h1>
+          <p class="lead">We run Meta and TikTok ads to win customers for your online store. We track which ads drive sales and put more budget behind them.</p>
           <div class="hero4__actions">
-            <a class="btn btn--solid" href="#contact">Book a 20 minute call</a>
-            <a class="btn btn--play" href="#top" data-play-film>Watch the video</a>
+            <a class="btn btn--solid" href="#contact">Contact us</a>
+            <a class="process-link" href="#services">How we work</a>
           </div>
         </div>
-        <div class="watch__player eu-hero__player">
-          <div class="film__screen watch__screen">
-            <video playsinline preload="metadata" poster="assets/europe-meta-ugc-poster.jpg" src="assets/europe-meta-ugc.mp4" aria-label="CBX Germany video: Meta Ads and UGC for Germany, with sound"></video>
-            <button class="play" type="button" aria-label="Play the video with sound">
-              <span class="play__btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5l14 8.5-14 8.5z" fill="currentColor"/></svg></span>
-              <span class="play__label">Play video</span>
+        <figure class="brand-film">
+          <video playsinline muted controls preload="metadata" width="1920" height="1080"
+            poster="assets/cbx-performance.jpg" src="assets/cbx-performance.mp4"
+            aria-label="CBX Germany in 15 seconds">
+            <track kind="captions" label="English" srclang="en" src="assets/cbx-performance.en.vtt">
+            <track kind="subtitles" label="Deutsch" srclang="de" src="assets/cbx-performance.de.vtt">
+          </video>
+          <figcaption>
+            <button type="button" class="brand-film__sound" hidden>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 9h4l5-4v14l-5-4H3zM16 8a6 6 0 0 1 0 8M19 5a10 10 0 0 1 0 14"/>
+              </svg>
+              <span>Play with sound</span>
             </button>
-          </div>
-          <div class="film__bar">
-            <span class="label">Meta Ads and UGC for Germany</span>
-            <span class="label">0:14 · Sound on</span>
-          </div>
-        </div>
+            <span class="brand-film__info">0:15 · English</span>
+            <button class="brand-film__pause" type="button" hidden>Pause</button>
+          </figcaption>
+        </figure>
       </div>
-      <ul class="eu-tiles">
-        <li class="eu-tile">
-          <span class="eu-tile__head"><span class="eu-tile__ic"><img src="assets/icons/meta.svg" alt="" width="30" height="20"></span><span class="label">Our core</span></span>
-          <h2 class="eu-tile__title">Meta Ads</h2>
-          <p>Full funnel campaigns on Facebook and Instagram: creative testing, Advantage+ and budget scaling by ROAS.</p>
-        </li>
-        <li class="eu-tile">
-          <span class="eu-tile__head"><span class="eu-tile__ic"><img src="assets/icons/tiktok.svg" alt="" width="22" height="25"></span><span class="label">Our core</span></span>
-          <h2 class="eu-tile__title">TikTok Ads</h2>
-          <p>Spark Ads and native TikTok creatives, tested on hook rate, CTR and CPA.</p>
-        </li>
-        <li class="eu-tile eu-tile--bonus">
-          <span class="eu-tile__head"><span class="ecard__avs eu-tile__avs" aria-hidden="true"><img class="pos-top" src="images/web/chiara-primary.jpg" alt="" loading="lazy"><img src="images/web/sophia-primary.jpg" alt="" loading="lazy"><img src="images/web/meachy-primary.jpg" alt="" loading="lazy"></span><span class="label">Bonus</span></span>
-          <h2 class="eu-tile__title">UGC creators</h2>
-          <p>Performance creatives from our own creator network, booked as a creator package.</p>
-        </li>
-        <li class="eu-tile eu-tile--hot">
-          <span class="eu-tile__head"><span class="label">You start with</span></span>
-          <h2 class="eu-tile__title">A free 3 week test</h2>
-          <p>See what works in Germany. You pay the ad budget in your own ad account.</p>
-        </li>
+      <ul class="directory">
+        <li><a href="/meta-ads-agency-germany/"><img src="assets/icons/meta.svg" alt=""><span>Meta Ads</span></a></li>
+        <li><a href="/tiktok-ads-agency-germany/"><img src="assets/icons/tiktok.svg" alt=""><span>TikTok Ads</span></a></li>
+        <li><a href="/germany-market-entry/"><span>Germany market entry</span></a></li>
+        <li><a href="#retail"><span>Retail expansion</span></a></li>
       </ul>
     </div>
   </section>
 
-  <!-- CORE SERVICES -->
-  <section class="svc-sec section scene scene--tone" id="services" aria-labelledby="services-title">
+  <section class="svc-sec section scene scene--base" id="services" aria-labelledby="services-title">
     <div class="wrap">
       <div class="sechead">
-        <h2 class="display" id="services-title">What we do<span class="dot">.</span></h2>
-        <p class="lead">Four services that work together, so that people who see your ads end up buying. One team plans, produces and steers all of it.</p>
+        <h2 class="display" id="services-title">How we manage your ad budget</h2>
+        <p class="lead">You own the shop and ad accounts. We manage the campaigns and show you how much revenue your ads generate.</p>
       </div>
-      <ul class="svc">
-        <li class="svc__card svc__card--core">
-          <span class="svc__ics" aria-hidden="true"><img src="assets/icons/meta.svg" alt="" width="27" height="18"><img src="assets/icons/tiktok.svg" alt="" width="18" height="20"></span>
-          <h3 class="svc__title">Meta and TikTok performance marketing</h3>
-          <p>We plan, run and scale your paid campaigns on Facebook, Instagram and TikTok. Budget follows the data: we test audiences and creatives, cut what doesn't sell and scale what brings customers at a profitable CPA and ROAS.</p>
-          <ul class="svc__tags"><li>Campaign structure</li><li>Advantage+ and Spark Ads</li><li>Budget scaling</li><li>Weekly KPI report</li></ul>
-        </li>
-        <li class="svc__card">
-          <h3 class="svc__title">Creative strategy and production</h3>
-          <p>Paid social is won or lost on the creative. We find the angles that make your buyers stop scrolling, write hooks and scripts and produce UGC, product and hybrid ads with creators from our own network.</p>
-          <ul class="svc__tags"><li>Creative angles and hooks</li><li>UGC from our creators</li><li>Product and hybrid ads</li><li>Creative testing</li></ul>
-        </li>
-        <li class="svc__card">
-          <h3 class="svc__title">Copywriting and conversion optimization</h3>
-          <p>A strong ad needs a page that converts. We write ad copy and product pages in native German, tell your brand story the way German buyers want to hear it and improve every step from click to checkout.</p>
-          <ul class="svc__tags"><li>Native German copy</li><li>Product page copy</li><li>Landing page optimization</li><li>Conversion rate</li></ul>
-        </li>
-        <li class="svc__card">
-          <h3 class="svc__title">E-commerce and Shopify</h3>
-          <p>We check and improve your shop for the German market: clean tracking with pixel and Conversions API, a smooth checkout, trust elements and speed. Where it is needed, we build landing pages or a Shopify store.</p>
-          <ul class="svc__tags"><li>Pixel and Conversions API</li><li>Shopify setup</li><li>Landing pages</li><li>Checkout and trust</li></ul>
-        </li>
-      </ul>
+      <ol class="svc">
+        <li class="svc__card"><h3 class="svc__title">Plan the campaign</h3><p>We review your product, pricing and margins. Together we choose a market, define your audience and set a target cost per purchase.</p></li>
+        <li class="svc__card"><h3 class="svc__title">Launch on Meta and TikTok</h3><p>We set up campaigns in your accounts and test different messages, product shots and videos. We can start with your existing materials.</p></li>
+        <li class="svc__card"><h3 class="svc__title">Track purchases and revenue</h3><p>We connect your store to the ad platforms and check that purchases are recorded correctly. You see spend, clicks, cost per purchase, revenue and return on ad spend in your report.</p></li>
+        <li class="svc__card"><h3 class="svc__title">Reallocate the budget</h3><p>An ad can get plenty of clicks and still generate few orders. We pause those ads and increase spend where the cost per purchase fits your margins.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section scene scene--ink" id="retail" aria-labelledby="retail-title">
+    <div class="wrap">
+      <div class="sechead">
+        <h2 class="display" id="retail-title">Build demand online. Then enter retail.</h2>
+        <p class="lead">A retailer wants to know who already buys your product. Your online sales give you evidence to bring to that conversation.</p>
+      </div>
+      <ol class="flow flow--3">
+        <li><span class="flow__n">1</span><h3>Prepare the shop</h3><p>We adapt your store and tracking for local buyers. Specialist partners can help with compliance and fulfillment.</p></li>
+        <li><span class="flow__n">2</span><h3>Prove demand</h3><p>We use paid campaigns to find out which products people buy and what it costs to acquire a customer.</p></li>
+        <li><span class="flow__n">3</span><h3>Approach retailers</h3><p>When sales, margins and stock support retail, our partner can introduce your brand to retailers in Germany, Austria and Switzerland. Online campaigns continue.</p></li>
+      </ol>
+      <p class="eu-callout">We agree on retail services separately. Retailers decide which products to list and order.</p>
     </div>
   </section>
 
@@ -164,15 +148,15 @@
   <section class="ads section scene scene--base" id="ads" aria-labelledby="ads-title">
     <div class="wrap ads__grid">
       <div class="ads__side">
-        <h2 class="display" id="ads-title">Ads are our core work<span class="dot">.</span></h2>
-        <p class="lead">We build your full funnel on Meta and TikTok: campaign structure, creative testing, copywriting and scaling by ROAS. We work with your existing assets and add UGC from our creators when it helps.</p>
+        <h2 class="display" id="ads-title">How we test ads</h2>
+        <p class="lead">We compare several versions of an ad for the same product. Follow the example to see what happens after launch.</p>
         <ol class="adsteps">
-          <li><button class="adstep" type="button" aria-pressed="false" data-adstep="1"><span class="adstep__n">1</span><span class="adstep__t">Create</span><span class="adstep__p">Creative strategy, angles, hooks and copywriting. We turn your assets into performance creatives for every placement.</span></button></li>
-          <li><button class="adstep" type="button" aria-pressed="false" data-adstep="2"><span class="adstep__n">2</span><span class="adstep__t">Launch</span><span class="adstep__p">Clean campaign structure, pixel and Conversions API check, then live on your own Meta and TikTok ad accounts.</span></button></li>
-          <li><button class="adstep" type="button" aria-pressed="false" data-adstep="3"><span class="adstep__n">3</span><span class="adstep__t">Analyse</span><span class="adstep__p">We track CPM, CTR, CPC, add to cart rate, CPA and ROAS for every creative.</span></button></li>
-          <li><button class="adstep is-on" type="button" aria-pressed="true" data-adstep="4"><span class="adstep__n">4</span><span class="adstep__t">Scale</span><span class="adstep__p">We cut the losers, iterate on the winning hooks and scale budget on the creatives with the best ROAS.</span></button></li>
+          <li><button class="adstep" type="button" aria-pressed="false" data-adstep="1"><span class="adstep__n">1</span><span class="adstep__t">Create</span><span class="adstep__p">We make different versions of the same ad, changing the opening, product image or offer.</span></button></li>
+          <li><button class="adstep" type="button" aria-pressed="false" data-adstep="2"><span class="adstep__n">2</span><span class="adstep__t">Launch</span><span class="adstep__p">We check purchase tracking and launch the ads in your Meta and TikTok accounts.</span></button></li>
+          <li><button class="adstep" type="button" aria-pressed="false" data-adstep="3"><span class="adstep__n">3</span><span class="adstep__t">Analyse</span><span class="adstep__p">We compare what each ad costs, how many orders it brings in and what those orders are worth.</span></button></li>
+          <li><button class="adstep is-on" type="button" aria-pressed="true" data-adstep="4"><span class="adstep__n">4</span><span class="adstep__t">Scale</span><span class="adstep__p">We pause weak ads, test a new version and increase the budget for the strongest ad.</span></button></li>
         </ol>
-        <p class="ads__note">Every Monday you get a performance report with all KPIs.</p>
+        <p class="ads__note">Your weekly report shows which ads we changed and why.</p>
       </div>
       <div class="console" data-console data-step="4">
         <div class="console__bar">
@@ -217,191 +201,51 @@
     <div class="wrap">
       <div class="sechead">
         <h2 class="display" id="creatives-title">Creatives made to sell<span class="dot">.</span></h2>
-        <p class="lead">Performance creatives, not just videos. We develop creative angles, hooks and scripts, produce UGC, product and hybrid ads and test them systematically on Meta and TikTok.</p>
+        <p class="lead">We test product shots, creator footage and combinations of both. If you need new footage, you can book production separately.</p>
       </div>
       <ul class="ctypes">
         <li class="ctype">
+          <span class="ctype__media"><img src="images/web/sophia-poster-2.jpg" alt="Creator Sophie Hippe holds a face cream up to the camera" loading="lazy"></span>
           <h3 class="ctype__title">UGC ads</h3>
           <p>A creator talks to the camera, shows how the product is used and shares a personal experience.</p>
           <p class="ctype__for"><b>Good for</b> trust and an honest product explanation.</p>
         </li>
         <li class="ctype">
+          <span class="ctype__media"><img src="images/web/product-ad.jpg" alt="Two phones showing drink ads on Meta and TikTok" loading="lazy"></span>
           <h3 class="ctype__title">Product ads</h3>
           <p>Strong product shots, text, animation and voiceover, without a creator.</p>
           <p class="ctype__for"><b>Good for</b> product benefits, design and your brand world.</p>
         </li>
         <li class="ctype ctype--hot">
+          <span class="ctype__media"><img src="images/web/selina-poster-1.jpg" alt="Creator Selina Berthold with a skincare bottle and text on screen" loading="lazy"></span>
           <h3 class="ctype__title">Hybrid ads</h3>
           <p>Creator footage combined with product shots, text on screen and voiceover.</p>
           <p class="ctype__for"><b>Good for</b> a personal voice with a premium product look.</p>
         </li>
       </ul>
-    </div>
-  </section>
-
-  <!-- THE 3 WEEK TEST -->
-  <section class="eu-test section scene scene--ink" id="test" aria-labelledby="test-title">
-    <div class="wrap">
-      <div class="sechead">
-        <h2 class="display" id="test-title">Three weeks of ads in Germany<span class="dot">.</span></h2>
-        <p class="lead">A free test to see what performance ads can do for your brand in Germany. After three weeks you decide if we continue.</p>
-      </div>
-      <ol class="flow flow--4">
-        <li><span class="flow__n">1</span><span class="label">Before the start</span><h4>Prepare</h4><p>Hero product, German ad copy, tracking check and the first creatives. About one week.</p></li>
-        <li><span class="flow__n">2</span><span class="label">Week 1</span><h4>Launch</h4><p>Campaigns go live with several creatives and hooks in parallel.</p></li>
-        <li><span class="flow__n">3</span><span class="label">Week 2</span><h4>Optimize</h4><p>We cut what doesn't perform and iterate on the winners.</p></li>
-        <li><span class="flow__n flow__n--hot">4</span><span class="label">Week 3</span><h4>Results</h4><p>Budget on the best creatives and a results call with all KPIs.</p></li>
-      </ol>
-      <div class="eu-test__foot">
-        <ul class="eu-points">
-          <li><b>Ad budget:</b> paid by you directly to Meta or TikTok through your own ad account. We agree on the daily budget with you before the start.</li>
-          <li><b>The 3 weeks start with the first day of ads,</b> not with the first call.</li>
-        </ul>
-        <p class="eu-callout"><b>If the numbers are weak,</b> you have lost nothing but a small ad budget, and you know much more about German buyers than before.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- CREATORS -->
-  <section class="cast section scene scene--tone" id="creators" aria-labelledby="cast-title">
-    <div class="wrap">
-      <div class="sechead">
-        <h2 class="display" id="cast-title">Real faces from our network<span class="dot">.</span></h2>
-        <div>
-          <p class="lead">If you want new videos, German speaking creators film product demos, routines and reviews with your products, booked as a creator package. Every creator has a profile with photos and videos, and you approve them before they film.</p>
-          <a class="btn btn--solid cast__btn" href="creators.html">See all 12 creators</a>
-        </div>
-      </div>
-      <ul class="faces__row">
-        <li><a href="creators/chiara-christmann.html"><span class="faces__img"><img src="images/web/chiara-primary.jpg" alt="Chiara Christmann" width="800" height="1066" loading="lazy"></span><span class="faces__name">Chiara Christmann</span></a></li>
-        <li><a href="creators/meachy-wong.html"><span class="faces__img"><img src="images/web/meachy-primary.jpg" alt="Meachy Wong" width="800" height="1066" loading="lazy"></span><span class="faces__name">Meachy Wong</span></a></li>
-        <li><a href="creators/laura-jaeschke.html"><span class="faces__img"><img src="images/web/laura-4.jpg" alt="Laura Jaeschke" width="1000" height="1176" loading="lazy"></span><span class="faces__name">Laura Jaeschke</span></a></li>
-        <li><a href="creators/isabel-smolen.html"><span class="faces__img"><img src="images/web/isabel-primary.jpg" alt="Isabel Smolen" width="1000" height="1420" loading="lazy"></span><span class="faces__name">Isabel Smolen</span></a></li>
-        <li><a href="creators/sophia-hippe.html"><span class="faces__img"><img src="images/web/sophia-primary.jpg" alt="Sophie Hippe" width="800" height="1066" loading="lazy"></span><span class="faces__name">Sophie Hippe</span></a></li>
-        <li><a href="creators/jasmin-ziehl.html"><span class="faces__img"><img class="pos-top" src="images/web/jasmin-primary.jpg" alt="Jasmin Ziehl" loading="lazy"></span><span class="faces__name">Jasmin Ziehl</span></a></li>
+      <ul class="castrow" id="creators">
+        <li><a href="creators/yana-moroz.html"><img src="images/web/yana-primary.jpg" alt="Yana Moroz" loading="lazy"></a></li>
+        <li><a href="creators/jasmin-ziehl.html"><img src="images/web/jasmin-2.jpg" alt="Jasmin Ziehl" loading="lazy"></a></li>
+        <li><a href="creators/isabel-smolen.html"><img src="images/web/isabel-primary.jpg" alt="Isabel Smolen" loading="lazy"></a></li>
+        <li><a href="creators/chiara-christmann.html"><img src="images/web/chiara-primary.jpg" alt="Chiara Christmann" loading="lazy"></a></li>
+        <li><a href="creators/laura-baumert.html"><img src="images/web/laurab-primary.jpg" alt="Laura Baumert" loading="lazy"></a></li>
+        <li><a href="creators/meachy-wong.html"><img src="images/web/meachy-primary.jpg" alt="Meachy Wong" loading="lazy"></a></li>
       </ul>
+      <a class="btn castrow__link" href="creators.html">Explore our creator network</a>
     </div>
   </section>
 
-  <!-- AFTER THE TEST -->
-  <section class="eu-costs section scene scene--base" id="next" aria-labelledby="next-title">
-    <div class="wrap">
-      <div class="sechead">
-        <h2 class="display" id="next-title">You decide how we continue<span class="dot">.</span></h2>
-        <p class="lead">After three weeks you know what works in Germany. Then we plan the next steps together.</p>
-      </div>
-      <ol class="flow flow--3">
-        <li><span class="flow__n">1</span><h4>Results call</h4><p>We go through the KPIs together: which creatives, hooks and angles performed, and what the results mean for Germany.</p></li>
-        <li><span class="flow__n">2</span><h4>Plan for the next months</h4><p>Ad budget, which products come next, creator videos if you want them and the next countries after Germany.</p></li>
-        <li><span class="flow__n">3</span><h4>Early partner rate</h4><p>If you want to continue, our first partner brands get a reduced monthly rate. We agree on it with you, based on your goals and scope.</p></li>
-      </ol>
-      <p class="eu-callout"><b>No obligation.</b> If you don't want to continue after the test, we part as friends and you keep all the data.</p>
-    </div>
-  </section>
-
-  <!-- WHO WE WORK WITH -->
-  <section class="eu-fit section scene scene--tone" id="fit" aria-labelledby="fit-title">
-    <div class="wrap eu-fit__grid">
-      <div>
-        <h2 class="display" id="fit-title">Strong at home, ready for Germany<span class="dot">.</span></h2>
-        <ul class="eu-points">
-          <li>European brands, for example from Portugal, Spain and Italy</li>
-          <li>Your own online store and real customer reviews</li>
-          <li>Not yet widely sold in Germany</li>
-          <li>Based in the EU, so there are no customs and no importer</li>
-          <li>Products that are easy to show on camera</li>
-        </ul>
-      </div>
-      <div class="eu-need">
-        <h3 class="eu-need__title">Four things to start.</h3>
-        <ol class="eu-need__list">
-          <li><b>Partner access</b> to your Meta Business Manager and TikTok Ads Manager</li>
-          <li><b>Access to your online store,</b> so we can check conversion rate and real sales</li>
-          <li><b>Your product assets,</b> photos and videos for the first creatives</li>
-          <li><b>One contact person</b> who can decide quickly</li>
-        </ol>
-        <p class="fine">Your shop should ship to Germany with clear shipping costs. The legal responsibility for your products and the German label information stays with you.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ABOUT US -->
-  <section class="about section scene scene--base" id="about" aria-labelledby="about-title">
-    <div class="wrap">
-      <div class="about__grid">
-        <div>
-          <h2 class="display" id="about-title">A small team in Germany<span class="dot">.</span></h2>
-          <dl class="facts">
-            <div><dt>Founded</dt><dd>2026</dd></div>
-            <div><dt>Based in</dt><dd>Germany</dd></div>
-            <div><dt>Focus</dt><dd>Performance marketing and growth</dd></div>
-            <div><dt>Start market</dt><dd>Germany</dd></div>
-          </dl>
-        </div>
-        <div class="about__text">
-          <p>CBX Germany was founded in 2026. Our team is based in Germany and works with creators across the country. Before CBX Germany, our founders ran their own marketing agencies.</p>
-          <p>We are building our first European case studies right now, and we say that openly. That is why the test is free and why our first partner brands work directly with the founders.</p>
-        </div>
-      </div>
-
-      <h3 class="subhead">Why brands work with us</h3>
-      <ul class="whys">
-        <li><h4>The test is free.</h4><p>Our work during the three weeks costs you nothing. You only pay the ad budget.</p></li>
-        <li><h4>Built to scale.</h4><p>Germany is the start. When the ads work there, we take them to more countries.</p></li>
-        <li><h4>One team instead of three.</h4><p>Strategy, creatives, creators and ads from one team. You don't need three agencies.</p></li>
-        <li><h4>Real faces.</h4><p>Our creators have profiles with photos and videos on this website.</p></li>
-        <li><h4>Full transparency.</h4><p>Every KPI in your own ad account and a performance report every week.</p></li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- FAQ -->
-  <section class="faq section scene scene--tone" id="faq" aria-labelledby="faq-title">
-    <div class="wrap">
-      <div class="faq__grid">
-        <h2 class="display" id="faq-title">What brands ask first<span class="dot">.</span></h2>
-        <div class="faq__list">
-          <details class="qa">
-            <summary>Is the test really free?</summary>
-            <p>Yes. Our work during the three weeks is free. You only pay the ad budget directly to Meta or TikTok through your own ad account. Creator packages are booked separately.</p>
-          </details>
-          <details class="qa">
-            <summary>Why is it free?</summary>
-            <p>We are building our first European case studies. In return we ask for access to the results and the right to publish a case study, after your approval.</p>
-          </details>
-          <details class="qa">
-            <summary>Do you have case studies?</summary>
-            <p>Not yet in Europe, and we say that openly. That is why the test is free and you see every number in your own account.</p>
-          </details>
-          <details class="qa">
-            <summary>What happens after the test?</summary>
-            <p>We meet for a results call. If you want to continue, you get our early partner rate. There is no obligation.</p>
-          </details>
-          <details class="qa">
-            <summary>Do we need new creator videos?</summary>
-            <p>No. We can start with the photos and videos you already have. New videos from our creators are an optional package on top.</p>
-          </details>
-          <details class="qa">
-            <summary>What comes after Germany?</summary>
-            <p>Germany is the starting point. When your ads work there, we scale them to more European countries and grow your sales step by step.</p>
-          </details>
-          <details class="qa">
-            <summary>Who are the creators?</summary>
-            <p>German speaking creators from our own network. You can see their profiles on this website and you approve them before they film.</p>
-          </details>
-          <details class="qa">
-            <summary>Who owns the ad account and the data?</summary>
-            <p>You do. We only get the access we need for the work.</p>
-          </details>
-          <details class="qa">
-            <summary>We already work with an agency.</summary>
-            <p>The test can run next to them, only for the German market, without touching what they do in your home market.</p>
-          </details>
-          <details class="qa">
-            <summary>Are you a distributor?</summary>
-            <p>No. We don't buy stock. We build demand and sales for your own shop in Germany.</p>
-          </details>
-        </div>
+  <section class="faq section scene scene--base" id="faq" aria-labelledby="faq-title">
+    <div class="wrap faq__grid">
+      <h2 class="display" id="faq-title">What brands ask first<span class="dot">.</span></h2>
+      <div class="faq__list">
+        <details class="qa" id="about"><summary>Who is behind CBX Germany?</summary><p>We are a performance marketing team based in Germany. Our founders previously ran their own marketing agencies. We work with local creators and specialist partners when a campaign needs them.</p></details>
+        <details class="qa"><summary>Which brands do you work with?</summary><p>We work with consumer brands that already sell in their home market and want to reach customers in Europe. Our team in Germany works with brands from China, South Korea, Europe and other markets.</p></details>
+        <details class="qa"><summary>How do we get started?</summary><p>In a first call we review your product, shop and target market. We then propose a strategy, scope and budget. Once agreed, we set up tracking and launch the first ads.</p></details>
+        <details class="qa"><summary>How do you charge?</summary><p>We charge a one-time setup fee and a share of the online sales attributable to our work. We agree in writing how sales are attributed before launch. You pay Meta and TikTok directly for ads. Creator production and retail services are quoted separately.</p></details>
+        <details class="qa"><summary>Do we need creator videos?</summary><p>No. We can test your existing images and videos first. If a local product demonstration would help, we can brief a creator from our network.</p></details>
+        <details class="qa"><summary>Who owns the accounts and data?</summary><p>Your store and ad accounts stay with you. You give us the access we need to run campaigns and measure sales.</p></details>
+        <details class="qa"><summary>Are you a distributor?</summary><p>No. Your brand remains the seller and importer. You are responsible for your products, stock, shipping and compliance. We can introduce specialist partners.</p></details>
       </div>
     </div>
   </section>
@@ -411,8 +255,8 @@
     <div class="wrap">
       <div class="contact4__grid">
         <div>
-          <h2 class="display" id="contact-title">Book a 20 minute call<span class="dot">.</span></h2>
-          <p class="lead">Tell us about your brand and your products. In a short intro call we look at your shop together and see if the 3 week test fits.</p>
+          <h2 class="display" id="contact-title">Contact us<span class="dot">.</span></h2>
+          <p class="lead">Tell us what you sell and where. We’ll review your shop, current campaigns and goals for Europe together.</p>
           <div class="reach">
             <div class="reach__item">
               <span class="label">Email</span>
@@ -431,9 +275,10 @@
           <label class="field">
             <span class="label">What are you interested in?</span>
             <select name="model">
-              <option value="Europe: free 3 week test">The free 3 week test</option>
+              <option value="Europe: Performance marketing">Performance marketing</option>
               <option value="Europe: Meta Ads">Meta Ads</option>
               <option value="Europe: TikTok Ads">TikTok Ads</option>
+              <option value="Europe: Retail expansion">Retail expansion</option>
               <option value="Europe: UGC creators">UGC creators</option>
               <option value="Europe: not sure yet">Not sure yet</option>
             </select>
@@ -463,11 +308,16 @@
       <span class="logo__word">CBX</span>
       <span class="logo__sub">Germany</span>
     </a>
+    <nav class="footer__topics" aria-label="Services">
+      <a class="label" href="/meta-ads-agency-germany/">Meta Ads in Germany</a>
+      <a class="label" href="/tiktok-ads-agency-germany/">TikTok Ads in Germany</a>
+      <a class="label" href="/germany-market-entry/">Germany market entry</a>
+    </nav>
   </div>
   <div class="wrap footer__bottom">
     <span class="label">© 2026 CBX Germany</span>
     <nav class="footer__legal" aria-label="Footer">
-      <a class="label" href="index.html" aria-current="page">Europe</a>
+      <a class="label" href="/" aria-current="page">Europe</a>
       <a class="label" href="asia.html">Asia</a>
       <a class="label" href="creators.html">UGC creators</a>
       <a class="label" href="https://www.linkedin.com/in/claudio-janota-9694a3397/" target="_blank" rel="noopener">LinkedIn</a>

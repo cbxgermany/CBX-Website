@@ -5,6 +5,28 @@
   'use strict';
 
   var ZH = {
+    "Europe market entry and Meta Ads for Asian brands · CBX Germany": "亚洲品牌进入欧洲市场与 Meta 广告投放 · CBX Germany",
+    "Performance marketing for Asian brands in Europe<span class=\"dot\">.</span>": "亚洲品牌的欧洲效果营销<span class=\"dot\">。</span>",
+    "We run Meta and TikTok ads for Asian brands entering Europe. We track sales in your store and shift budget to the ads that win customers. Once demand is proven, we can introduce retail partners.": "我们帮助进入欧洲的亚洲品牌投放 Meta 和 TikTok 广告。我们跟踪店铺销售额，将预算投向能带来客户的广告。市场需求得到验证后，我们可以引荐零售合作伙伴。",
+    "Strategy": "策略",
+    "We set up tracking, run campaigns and report on purchases, revenue and cost per purchase.": "我们设置追踪系统、投放广告，并报告购买量、销售额及每次购买成本。",
+    "A setup fee and a share of attributable online sales. You pay ad spend directly to the platforms.": "收取一次性启动费和可归因的线上销售分成。广告费由您直接支付给平台。",
+    "We scale campaigns that bring in customers and assess whether your brand is ready for retail.": "我们扩大能带来客户的广告投放，并评估品牌是否适合进入线下零售渠道。",
+    "Sales reporting.": "销售报告。",
+    "See what you spend, how many customers buy and which ads generate revenue.": "您可以了解广告支出、购买人数和带来销售额的广告。",
+    "How do you charge for campaigns?": "广告服务如何收费？",
+    "We agree on a setup fee and a share of attributable online sales in writing before launch. Ad spend, creator production and retail services are separate.": "投放前，我们会书面约定启动费和可归因的线上销售分成。广告预算、达人内容制作和零售服务另计。",
+    "When can we approach retailers?": "何时可以洽谈线下零售？",
+    "Once your shop has proven sales and your stock, margins and fulfillment support retail, we can introduce partners. Retailers decide on listings and orders.": "当网店已有实际销售业绩，库存、利润和履约能力满足零售要求后，我们可以引荐合作伙伴。是否上架和下单由零售商决定。",
+    "Build demand online. Then enter retail.": "先建立线上需求，再进入线下零售。",
+    "A retailer wants to know who already buys your product. Your online sales give you evidence to bring to that conversation.": "零售商想知道谁已经在购买您的产品。网店销售数据能为洽谈提供依据。",
+    "Prepare the shop": "准备好网店",
+    "We adapt your store and tracking for local buyers. Specialist partners can help with compliance and fulfillment.": "我们根据当地市场调整网店和数据追踪。专业合作伙伴可以协助合规和履约。",
+    "Prove demand": "验证需求",
+    "We use paid campaigns to find out which products people buy and what it costs to acquire a customer.": "我们通过广告了解消费者会购买哪些产品，以及获得一位客户的成本。",
+    "Approach retailers": "接洽零售商",
+    "When sales, margins and stock support retail, our partner can introduce your brand to retailers in Germany, Austria and Switzerland. Online campaigns continue.": "当销量、利润和库存符合零售条件时，合作伙伴可以引荐德国、奥地利和瑞士的零售商。线上广告将继续投放。",
+    "We agree on retail services separately. Retailers decide which products to list and order.": "零售服务另行约定。是否上架及下单由零售商决定。",
     // navigation and shared
     'Skip to content': '跳到正文',
     'How we help': '我们的服务',
@@ -331,8 +353,7 @@
     // bios
     'Swiss and Ukrainian, studying International Relations, with a background in music and modeling from Ukraine. Covers beauty &amp; skincare, makeup, fashion, and lifestyle content, with hands on skills across styling, filming, editing, singing, and dance for more concept driven shoots.':
       '拥有瑞士与乌克兰双重背景，国际关系专业在读，曾在乌克兰学习音乐与模特。内容涵盖美妆护肤、彩妆、时尚与生活方式，擅长造型、拍摄与剪辑，也会唱歌和跳舞，适合更有创意的概念拍摄。',
-    'Professional UGC creator and creative strategist with over 12M views on Instagram Reels and 4M on TikTok, and single videos reaching 27M. Covers beauty &amp; skincare, makeup, fashion, lifestyle, and tech content, with hands on skills across scriptwriting, video editing, voiceovers, and ad creative strategy.':
-      '专业UGC达人与创意策略师，作品在Instagram Reels累计播放超过1200万次，在TikTok超过400万次，单条视频最高达2700万次。内容涵盖美妆护肤、彩妆、时尚、生活方式与科技，擅长脚本撰写、视频剪辑、配音和广告创意策略。',
+    "UGC creator and creative strategist from Germany. Her videos have reached more than 12M views on Instagram Reels and over 4M on TikTok, with her best single video at 27M. Films beauty and skincare, makeup, fashion, lifestyle and tech content. Writes her own scripts, records the voiceovers, edits every video herself and builds ad creatives around strong hooks.": "来自德国的UGC达人和创意策略师。她的视频在 Instagram Reels 上累计播放超过1200万次，在 TikTok 上超过400万次，单条视频最高达2700万次。内容涵盖美妆护肤、彩妆、时尚、生活方式和科技产品。她自己写脚本、录制配音、剪辑每一条视频，并围绕有力的开头打造广告素材。",
     'Psychology student and beauty focused creator making vlogs, everyday follow along videos, and product hauls for beauty, fashion, and lifestyle brands. A trained eye for photography and trend awareness keeps every video feeling like a real recommendation, not an ad.':
       '心理学专业学生，专注美妆内容，为美妆、时尚和生活方式品牌拍摄Vlog、日常跟拍和好物分享。专业的摄影眼光和敏锐的潮流嗅觉，让每支视频都像朋友的真实推荐，而不是广告。',
     'Works full time in the automotive industry and competes as a professional tennis player, with content spanning beauty, skincare, fashion, fitness, and lifestyle. Well traveled across 32 countries, and just as comfortable covering home and interior, outdoor, and sports content.':
@@ -421,7 +442,7 @@
 
   var TITLES = {
     'CBX Germany · Market entry partner for Asian brands in Europe': 'CBX Germany · 亚洲品牌的欧洲市场准入合作伙伴',
-    'Our UGC Creators · CBX Germany': '我们的UGC达人 · CBX Germany',
+    'UGC creators for Germany and Europe · CBX Germany': '德国与欧洲UGC达人 · CBX Germany',
     'Page not found · CBX Germany': '页面不存在 · CBX Germany',
     'Legal Notice · CBX Germany': '法律声明 · CBX Germany',
     'Privacy Policy · CBX Germany': '隐私政策 · CBX Germany'
@@ -461,7 +482,9 @@
   });
   var titleEn = document.title;
 
-  var current = 'en';
+  /* /zh/ is already Chinese (built by tools/build-pages.mjs). The other pages still switch in place. */
+  var isBuilt = document.documentElement.lang === 'zh-CN';
+  var current = isBuilt ? 'zh' : 'en';
   var toggles = document.querySelectorAll('[data-lang-toggle]');
 
   function apply(lang) {
@@ -488,12 +511,17 @@
   };
 
   toggles.forEach(function (b) {
-    b.addEventListener('click', function () { apply(current === 'zh' ? 'en' : 'zh'); });
+    b.addEventListener('click', function () {
+      var next = current === 'zh' ? 'en' : 'zh';
+      if (b.tagName === 'A') { try { localStorage.setItem('cbx-lang', next); } catch (e) {} } /* the link opens the other URL */
+      else apply(next);
+    });
   });
 
   var saved = null;
   try { saved = localStorage.getItem('cbx-lang'); } catch (e) {}
   var initial = saved || ((navigator.language || '').toLowerCase().indexOf('zh') === 0 ? 'zh' : 'en');
-  if (initial === 'zh') apply('zh');
+  if (isBuilt) { try { localStorage.setItem('cbx-lang', 'zh'); } catch (e) {} }
+  else if (initial === 'zh' && !document.querySelector('a[data-lang-toggle]')) apply('zh');
   else document.documentElement.classList.remove('i18n-pending');
 })();
