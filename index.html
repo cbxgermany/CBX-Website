@@ -88,8 +88,10 @@
         </div>
         <figure class="brand-film">
           <video playsinline muted controls preload="metadata" width="1920" height="1080"
-            poster="assets/cbx-performance.jpg" src="assets/cbx-performance.mp4"
+            poster="assets/cbx-performance.jpg"
             aria-label="CBX Germany in 15 seconds">
+            <source media="(max-width: 960px)" src="assets/cbx-performance-mobile.mp4" type="video/mp4">
+            <source src="assets/cbx-performance.mp4" type="video/mp4">
             <track kind="captions" label="English" srclang="en" src="assets/cbx-performance.en.vtt">
             <track kind="subtitles" label="Deutsch" srclang="de" src="assets/cbx-performance.de.vtt">
           </video>
@@ -205,19 +207,16 @@
       </div>
       <ul class="ctypes">
         <li class="ctype">
-          <span class="ctype__media"><img src="images/web/sophia-poster-2.jpg" alt="Creator Sophie Hippe holds a face cream up to the camera" loading="lazy"></span>
           <h3 class="ctype__title">UGC ads</h3>
           <p>A creator talks to the camera, shows how the product is used and shares a personal experience.</p>
           <p class="ctype__for"><b>Good for</b> trust and an honest product explanation.</p>
         </li>
         <li class="ctype">
-          <span class="ctype__media"><img src="images/web/product-ad.jpg" alt="Two phones showing drink ads on Meta and TikTok" loading="lazy"></span>
           <h3 class="ctype__title">Product ads</h3>
           <p>Strong product shots, text, animation and voiceover, without a creator.</p>
           <p class="ctype__for"><b>Good for</b> product benefits, design and your brand world.</p>
         </li>
         <li class="ctype ctype--hot">
-          <span class="ctype__media"><img src="images/web/selina-poster-1.jpg" alt="Creator Selina Berthold with a skincare bottle and text on screen" loading="lazy"></span>
           <h3 class="ctype__title">Hybrid ads</h3>
           <p>Creator footage combined with product shots, text on screen and voiceover.</p>
           <p class="ctype__for"><b>Good for</b> a personal voice with a premium product look.</p>
@@ -225,7 +224,7 @@
       </ul>
       <ul class="castrow" id="creators">
         <li><a href="creators/yana-moroz.html"><img src="images/web/yana-primary.jpg" alt="Yana Moroz" loading="lazy"></a></li>
-        <li><a href="creators/jasmin-ziehl.html"><img src="images/web/jasmin-2.jpg" alt="Jasmin Ziehl" loading="lazy"></a></li>
+        <li><a href="creators/jasmin-ziehl.html"><img src="images/web/jasmin-suit.jpg" alt="Jasmin Ziehl" loading="lazy"></a></li>
         <li><a href="creators/isabel-smolen.html"><img src="images/web/isabel-primary.jpg" alt="Isabel Smolen" loading="lazy"></a></li>
         <li><a href="creators/chiara-christmann.html"><img src="images/web/chiara-primary.jpg" alt="Chiara Christmann" loading="lazy"></a></li>
         <li><a href="creators/laura-baumert.html"><img src="images/web/laurab-primary.jpg" alt="Laura Baumert" loading="lazy"></a></li>
@@ -308,19 +307,12 @@
       <span class="logo__word">CBX</span>
       <span class="logo__sub">Germany</span>
     </a>
-    <nav class="footer__topics" aria-label="Services">
-      <a class="label" href="/meta-ads-agency-germany/">Meta Ads in Germany</a>
-      <a class="label" href="/tiktok-ads-agency-germany/">TikTok Ads in Germany</a>
-      <a class="label" href="/germany-market-entry/">Germany market entry</a>
-    </nav>
   </div>
   <div class="wrap footer__bottom">
     <span class="label">© 2026 CBX Germany</span>
     <nav class="footer__legal" aria-label="Footer">
-      <a class="label" href="/" aria-current="page">Europe</a>
-      <a class="label" href="asia.html">Asia</a>
-      <a class="label" href="creators.html">UGC creators</a>
-      <a class="label" href="https://www.linkedin.com/in/claudio-janota-9694a3397/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="footer__social" href="https://www.linkedin.com/company/cbx-germany/" target="_blank" rel="noopener" aria-label="LinkedIn"><img src="assets/icons/linkedin.svg" alt="" width="20" height="20"></a>
+      <a class="footer__social" href="https://www.instagram.com/cbxagency/" target="_blank" rel="noopener" aria-label="Instagram"><img src="assets/icons/instagram.svg" alt="" width="20" height="20"></a>
       <a class="label" href="impressum.html">Legal Notice</a>
       <a class="label" href="datenschutz.html">Privacy Policy</a>
     </nav>

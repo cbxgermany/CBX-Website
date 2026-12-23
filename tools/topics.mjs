@@ -122,7 +122,7 @@ export const topics = [
       </div>
       <ul class="castrow castrow--flush">
         <li><a href="/creators/yana-moroz.html"><img src="/images/web/yana-primary.jpg" alt="Yana Moroz" loading="lazy"></a></li>
-        <li><a href="/creators/jasmin-ziehl.html"><img src="/images/web/jasmin-2.jpg" alt="Jasmin Ziehl" loading="lazy"></a></li>
+        <li><a href="/creators/jasmin-ziehl.html"><img src="/images/web/jasmin-suit.jpg" alt="Jasmin Ziehl" loading="lazy"></a></li>
         <li><a href="/creators/isabel-smolen.html"><img src="/images/web/isabel-primary.jpg" alt="Isabel Smolen" loading="lazy"></a></li>
         <li><a href="/creators/chiara-christmann.html"><img src="/images/web/chiara-primary.jpg" alt="Chiara Christmann" loading="lazy"></a></li>
         <li><a href="/creators/laura-baumert.html"><img src="/images/web/laurab-primary.jpg" alt="Laura Baumert" loading="lazy"></a></li>

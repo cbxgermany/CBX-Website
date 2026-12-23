@@ -304,8 +304,21 @@
     sound.hidden = !preview && !video.ended;
   }
   async function start() {
-    try { await video.play(); }
-    catch { video.controls = true; sound.hidden = false; }
+    try { await video.play(); return true; }
+    catch { video.controls = true; sound.hidden = false; return false; }
+  }
+  /* iPhones in Low Power Mode refuse autoplay. A tap anywhere else on the page starts the silent preview.
+     iOS sends no click for plain areas, so touchend is needed as well. */
+  async function autoplay() {
+    if (await start()) return;
+    const events = ['touchend', 'click'];
+    const stop = () => events.forEach((n) => document.removeEventListener(n, tap));
+    async function tap(e) {
+      if (film.contains(e.target)) return;
+      if (!preview || !video.paused || await start()) stop();
+    }
+    events.forEach((n) => document.addEventListener(n, tap, { passive: true }));
+    video.addEventListener('play', stop, { once: true });
   }
   pause.addEventListener('click', () => {
     video.pause();
@@ -333,5 +346,5 @@
     if (reduced.matches && preview) video.pause();
   });
   controls();
-  if (!reduced.matches && !navigator.connection?.saveData) start();
+  if (!reduced.matches && !navigator.connection?.saveData) autoplay();
 })();
