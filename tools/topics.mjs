@@ -46,7 +46,7 @@ export const topics = [
   {
     slug: 'meta-ads-agency-germany',
     nav: 'Meta Ads in Germany',
-    form: 'Europe: Meta Ads',
+    form: 'Performance marketing',
     title: 'Meta Ads agency for Germany · CBX Germany',
     description: 'We plan and manage Facebook and Instagram ads for consumer brands entering Germany. You keep the ad account and see cost per purchase and revenue every week.',
     service: 'Meta Ads management for Germany',
@@ -62,11 +62,11 @@ export const topics = [
         ['Delivery', 'Shipping time, shipping cost and returns decide many purchases.', 'We make sure the answers are easy to find on the page behind the ad.'],
         ['Tracking', 'Visitors can decline tracking, so Meta does not see every purchase.', 'We compare Ads Manager with the orders in your shop and judge the campaign on both.'],
       ])
-    + steps('How we run your Meta campaigns', 'We work in your ad account and can begin with the photos and videos you already have.', [
-        ['Work out what a purchase may cost', 'We start with your price, product cost, shipping and returns. That gives us the highest cost per purchase you can afford.'],
-        ['Set up tracking and the campaign', 'We connect your shop with Meta, place a test order and check that it is recorded once with the right value.'],
-        ['Test different ads', 'We compare openings, product images and offers for the same product. Each test changes one thing, so we know what made the difference.'],
-        ['Move the budget', 'We pause ads that get clicks without orders. Ads that stay below your target cost get more budget in small steps.'],
+    + steps('How we run your Meta campaigns', 'You send us your product material. We produce the creatives and run the campaigns in your ad account.', [
+        ['Set the targets', 'We calculate your break even ROAS from price, product cost, shipping and returns. This gives us the target CPA and the test budget.'],
+        ['Produce the creatives', 'We turn your photos, videos and brand guidelines into finished ads with localized copy. If footage is missing, creators from our network can film it.'],
+        ['Verify the tracking', 'We set up the Meta Pixel and the Conversions API and use test orders to check that each purchase is recorded once with the right value.'],
+        ['Test and scale', 'We test angles, hooks and formats against the target CPA. Creatives that meet it receive more budget step by step. The others are replaced.'],
       ])
     + table('numbers', 'tone', 'The numbers in your weekly report',
       'Five numbers are enough to decide what happens next.',
@@ -80,69 +80,16 @@ export const topics = [
       ],
       'Example calculation: if 50 percent of your net price is left after product cost and shipping, you need a return on ad spend of 2 to break even. With 40 percent you need 2.5.')
     + faq([
-        ['Can we start with our existing videos?', 'Yes. We review your material first and adapt text and captions for Germany. If something is missing, we can brief a creator from <a href="/creators.html">our network</a>. Creator production is quoted separately.'],
+        ['Can we start with our existing videos?', 'Yes. We review your material and edit it into ads for Germany, including copy and captions. If footage is missing, we can brief a creator from <a href="/creators.html">our network</a>. Creator production is quoted separately.'],
         ['Who pays for the ads?', 'You pay Meta directly through your own ad account. Our fee is separate and agreed in writing before launch.'],
         ['Do you guarantee a certain return?', 'No. Results depend on your product, price, shop and budget. We agree on a target cost per purchase and show you each week how close we are.'],
-        ['Should we run Meta or TikTok first?', 'It depends on your product, your material and your budget. With a small budget we usually prefer one platform with enough data. Read more about <a href="/tiktok-ads-agency-germany/">TikTok Ads in Germany</a>.'],
         ['What do we need before the first ad?', 'A working shop that ships to Germany, stock, access to your ad account and products that meet EU rules. Our <a href="/germany-market-entry/">Germany market entry guide</a> lists the details.'],
       ], 'base'),
   },
   {
-    slug: 'tiktok-ads-agency-germany',
-    nav: 'TikTok Ads in Germany',
-    form: 'Europe: TikTok Ads',
-    title: 'TikTok Ads agency for Germany · CBX Germany',
-    description: 'We run TikTok Ads for consumer brands entering Germany, with German speaking creators, regular new videos and tracking down to the purchase in your shop.',
-    service: 'TikTok Ads management for Germany',
-    h1: 'TikTok Ads agency for brands entering Germany',
-    lead: 'We test short videos with German viewers, find the ones that bring orders and put your budget behind them.',
-    media: '<video src="/assets/ad-video.mp4" poster="/assets/ad-video.jpg" muted loop playsinline preload="none" data-autoplay aria-label="Example of a creator video used as an ad"></video>',
-    body: steps('How a TikTok campaign runs with us', 'Most of the work goes into the videos. The campaign setup stays simple.', [
-        ['Choose the product and the idea', 'We look for a product that can be shown in a few seconds. Then we write several openings, each with a different reason to keep watching.'],
-        ['Film or adapt the videos', 'We use your material where it fits. For new videos, creators from our network film with your product and speak German on camera.'],
-        ['Launch and compare', 'We start the videos in your account with purchase tracking in place. We look at how long people watch, how many click and how many buy.'],
-        ['Replace videos early', 'Viewers get tired of the same video. When the cost per purchase rises, the next version should already be filmed.'],
-      ])
-    + table('compare', 'tone', 'TikTok Ads and Meta Ads compared',
-      'We run both. This is how we decide where your first budget goes.',
-      ['Question', 'TikTok Ads', 'Meta Ads'],
-      [
-        ['Which products fit?', 'Products with a visible effect or a use you can show quickly.', 'Also products that need more explanation or a second look.'],
-        ['Which material do you need?', 'Vertical video with sound and a person or a clear demonstration.', 'Video, photos and carousels all work.'],
-        ['How often do you need new ads?', 'Often. Plan new videos from the first week.', 'Regularly. Good ads can stay on for longer.'],
-        ['When would we start here?', 'You have strong video ideas and can send products to creators.', 'You already have photos, customer reviews and shop visitors.'],
-      ],
-      'This comparison is based on how we plan campaigns. Your own test decides which platform gets more budget.')
-    + `
-  <section class="section scene scene--base" id="creators" aria-labelledby="creators-title">
-    <div class="wrap">
-      <div class="sechead">
-        <h2 class="display" id="creators-title">Creators who speak German</h2>
-        <p class="lead">You choose the face, we write the brief and handle the contact. Creators label paid posts on their own profile as advertising.</p>
-      </div>
-      <ul class="castrow castrow--flush">
-        <li><a href="/creators/yana-moroz.html"><img src="/images/web/yana-primary.jpg" alt="Yana Moroz" loading="lazy"></a></li>
-        <li><a href="/creators/jasmin-ziehl.html"><img src="/images/web/jasmin-suit.jpg" alt="Jasmin Ziehl" loading="lazy"></a></li>
-        <li><a href="/creators/isabel-smolen.html"><img src="/images/web/isabel-primary.jpg" alt="Isabel Smolen" loading="lazy"></a></li>
-        <li><a href="/creators/chiara-christmann.html"><img src="/images/web/chiara-primary.jpg" alt="Chiara Christmann" loading="lazy"></a></li>
-        <li><a href="/creators/laura-baumert.html"><img src="/images/web/laurab-primary.jpg" alt="Laura Baumert" loading="lazy"></a></li>
-        <li><a href="/creators/meachy-wong.html"><img src="/images/web/meachy-primary.jpg" alt="Meachy Wong" loading="lazy"></a></li>
-      </ul>
-      <a class="btn castrow__link" href="/creators.html">Explore our creator network</a>
-    </div>
-  </section>`
-    + faq([
-        ['Do we need a TikTok profile with followers?', 'No. Ads reach people who do not follow you. A profile with a few good videos still helps, because interested viewers often look at it.'],
-        ['What are Spark Ads?', 'Spark Ads promote a video that is already posted on TikTok, either on your profile or on a creator’s profile with their permission. Likes and comments stay on the original video.'],
-        ['Can we use any song in an ad?', 'No. Ads need music that is licensed for commercial use. TikTok offers a commercial music library, and we choose the sound there or use a voiceover.'],
-        ['Is this the same as TikTok Shop?', 'No. TikTok Shop sells inside the app. Our campaigns send buyers to your own online store, where you keep the customer relationship.'],
-        ['Can we run TikTok and Meta together?', 'Yes, if the budget is large enough to test both. Often a video that works on one platform is worth testing on the other. Read more about <a href="/meta-ads-agency-germany/">Meta Ads in Germany</a>.'],
-      ]),
-  },
-  {
     slug: 'germany-market-entry',
     nav: 'Germany market entry',
-    form: 'Europe: Performance marketing',
+    form: 'Performance marketing',
     title: 'Germany market entry for consumer brands · CBX Germany',
     description: 'What a consumer brand needs before its first sale in Germany: EU rules, packaging registration, shop, ads and retail, in the order we recommend.',
     service: 'Germany market entry for consumer brands',
@@ -152,8 +99,8 @@ export const topics = [
     body: steps('Sell online first, then talk to retailers', 'A listing puts your product on a shelf. It does not make people look for it. That is why we start with your online shop.', [
         ['Check the product', 'Clarify the EU rules for your product, the import and the price in Germany. Compare your price with similar products before you ship stock.'],
         ['Prepare the shop', 'German product pages, prices in euros, clear delivery times and a returns process. Then set up purchase tracking.'],
-        ['Win the first customers', 'Run <a href="/meta-ads-agency-germany/">Meta Ads</a> or <a href="/tiktok-ads-agency-germany/">TikTok Ads</a> with a fixed test budget. You learn which product sells, to whom and at what cost.'],
-        ['Bring the results to retailers', 'Once sales, margins and stock support it, our retail partner can introduce your brand in Germany, Austria and Switzerland. Retailers decide what they list.'],
+        ['Win the first customers', 'Run <a href="/meta-ads-agency-germany/">Meta Ads</a> with a fixed test budget. You learn which product sells, to whom and at what cost.'],
+        ['Bring the results to retailers', 'Once sales, margins and stock support it, our retail partners can introduce your brand in Germany, Austria and Switzerland. Retailers decide what they list.'],
       ])
     + table('rules', 'tone', 'EU and German rules to check before you sell',
       'The main points for consumer products from outside the EU.',
@@ -170,18 +117,18 @@ export const topics = [
       'Your brand stays the seller and importer. This is how the work is shared.',
       ['Task', 'Who is responsible', 'What CBX Germany does'],
       [
-        ['Ads on Meta and TikTok', 'CBX Germany', 'Strategy, campaigns, tests and weekly reports'],
+        ['Ads on Facebook and Instagram', 'CBX Germany', 'Strategy, campaigns, tests and weekly reports'],
         ['Online shop', 'You', 'Adapts the shop and tracking for German buyers'],
         ['Creator videos', 'Creators from our network', 'Selection, brief and contact'],
         ['Compliance and registration', 'You, with a specialist', 'Introduces partners'],
         ['Storage and shipping', 'You, with a logistics partner', 'Introduces partners'],
-        ['Retail', 'Our retail partner', 'Prepares the sales data and keeps the online ads running'],
+        ['Retail', 'Our retail partners', 'Prepares the sales data and keeps the online ads running'],
       ])
     + faq([
         ['Do we need a German company to start?', 'Not always. It depends on how you import, where your stock is and what you sell. Clarify this with a tax adviser before the first shipment.'],
         ['Can you get us into stores right away?', 'That is not our approach. Retailers want to see that people already buy your product, so we build online sales first. We cannot guarantee a listing.'],
         ['Are you a distributor?', 'No. We do not buy and resell your products. You keep your shop, your accounts and your customer data.'],
-        ['We are a brand from Asia. Is there a page for us?', 'Yes. Our <a href="/asia.html">page for Asian brands</a> shows both ways to start and is also available <a href="/zh/" hreflang="zh-CN" lang="zh-CN">in Chinese (中文)</a>.'],
+        ['We are a brand from Asia. Is there a page for us?', 'Yes. Our <a href="/">main page</a> is written for Asian brands and is also available <a href="/zh/" hreflang="zh-CN" lang="zh-CN">in Chinese (中文)</a>.'],
         ['Why start with Germany?', 'If Germany is the right first market depends on your product. We compare demand, price and competition with you before you decide.'],
       ]),
   },

@@ -1,0 +1,34 @@
+{
+  "redirects": [
+    {
+      "source": "/tiktok-ads-agency-germany",
+      "destination": "/meta-ads-agency-germany/",
+      "permanent": true
+    },
+    {
+      "source": "/tiktok-ads-agency-germany/",
+      "destination": "/meta-ads-agency-germany/",
+      "permanent": true
+    },
+    {
+      "source": "/asia.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/asia",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/de",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/de/",
+      "destination": "/",
+      "permanent": true
+    }
+  ]
+}

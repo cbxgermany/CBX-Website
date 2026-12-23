@@ -292,9 +292,9 @@
   /* Showing a track while the film still loads can stall playback, so subtitles wait until it runs. */
   let running = false;
   function captions() {
-    const german = running && document.documentElement.lang === 'de';
+    const chinese = running && document.documentElement.lang === 'zh-CN';
     for (const track of video.textTracks) {
-      track.mode = german && track.language === 'de' ? 'showing' : 'disabled';
+      track.mode = chinese && track.language === 'zh' ? 'showing' : 'disabled';
     }
   }
   captions();

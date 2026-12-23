@@ -947,7 +947,7 @@ video:-webkit-full-screen{object-fit:contain !important; transform:none !importa
 .process-link{display:inline-flex; align-items:center; min-height:44px; font-size:15.5px; font-weight:550; text-decoration:underline; text-decoration-color:var(--hair-strong); text-decoration-thickness:1px; text-underline-offset:6px; transition:text-decoration-color .2s var(--ease)}
 .process-link:hover{text-decoration-color:#F49AAB}
 .process-link:active{opacity:.7}
-.directory{display:grid; grid-template-columns:repeat(4,auto); justify-content:space-between; gap:12px 32px; border-top:1px solid var(--hair); padding-block:22px 26px}
+.directory{display:grid; grid-template-columns:repeat(3,auto); justify-content:space-between; gap:12px 32px; border-top:1px solid var(--hair); padding-block:22px 26px}
 .directory a{display:flex; align-items:center; gap:11px; min-height:44px; text-decoration:none; font-size:clamp(16px,1.25vw,18px); font-weight:550}
 .directory a span{border-bottom:1px solid transparent; transition:border-color .2s var(--ease)}
 .directory a:hover span{border-color:#F49AAB}
@@ -955,7 +955,7 @@ video:-webkit-full-screen{object-fit:contain !important; transform:none !importa
 .directory img{width:22px; height:22px; object-fit:contain; filter:brightness(0) invert(1)}
 @media(max-width:960px){
   .eu-hero__grid{grid-template-columns:minmax(0,1fr); gap:40px; padding-block:44px 32px}
-  .directory{grid-template-columns:repeat(2,minmax(0,1fr)); justify-content:stretch; gap:4px 20px}
+  .directory{grid-template-columns:minmax(0,1fr); gap:0}
 }
 @media(max-width:640px){.eu-hero .hero4__actions .btn{flex:1 1 100%}}
 
@@ -1104,3 +1104,31 @@ a.lang-toggle{text-decoration:none}
 .contact4 .reach__qr img{width:168px; height:168px}
 @media(max-width:480px){.talk__codes{gap:24px 18px} .talk__qr img{width:154px; height:154px} .talk__id{font-size:12px; letter-spacing:0}
   .contact4 .reach{gap:28px 18px} .contact4 .reach__qr img{width:154px; height:154px}}
+.voy+.opts__grid{margin-top:clamp(16px,1.6vw,24px)}
+#creatives.scene--base .ctype:not(.ctype--hot){background:#EDF2F1; box-shadow:none}
+#creatives.scene--base .ctype--hot{box-shadow:none}
+/* Phones: compact service cards and package */
+@media(max-width:640px){
+  .opts .opt{padding:20px 18px}
+  .opts .opt__top{margin-bottom:0; font-size:13px}
+  .opts .opt__title{margin-top:12px; font-size:25px; line-height:1.12}
+  .opts .opt__claim{margin-top:6px; font-size:15px; line-height:1.45}
+  .opts .opt__rows{margin:14px 0 6px}
+  .opts .opt__rows>div{display:grid; grid-template-columns:56px minmax(0,1fr); gap:0 12px; padding-block:9px}
+  .opts .opt__rows :is(dt,dd){margin:0; font-size:14px; line-height:1.45}
+  .opts .opt__link{margin-top:10px; font-size:14px}
+  .pack{--link:26px}
+  .pack__box{padding:14px 10px 10px}
+  .pack__top{padding:0 6px 12px}
+  .pack__top .eco__k{font-size:22px}
+  .pack__top p,.pack__end p{font-size:14px}
+  .pack__grid{gap:8px}
+  .pack__grid li,.pack__grid li:is(.pack__ads,.pack__creators){padding:14px; gap:12px}
+  .pack__grid :is(.pack__ads,.pack__creators) h4{font-size:20px; gap:6px 10px}
+  .pack__grid :is(.pack__ads,.pack__creators) p{font-size:14px; line-height:1.4}
+  .pack__photos button{height:92px}
+  .pack__grid li.pack__half{grid-column:span 3; flex-direction:column; gap:8px; padding:14px 12px}
+  .pack__half .pack__ic{width:24px; height:24px}
+  .pack__half h4{font-size:16px; overflow-wrap:break-word}
+  .pack__half p{margin-top:4px; font-size:13.5px; line-height:1.4}
+}

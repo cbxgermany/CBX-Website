@@ -1,9 +1,8 @@
 /* Builds every page that has its own address for search engines:
-     /de/  German version of index.html   (texts from i18n-de.js)
-     /zh/  Chinese version of asia.html   (texts from i18n.js)
+     /zh/  Chinese version of index.html  (texts from i18n.js)
      /<slug>/  topic pages                (texts from tools/topics.mjs)
      sitemap.xml
-   Run after every change to index.html, asia.html, i18n.js, i18n-de.js or topics.mjs,
+   Run after every change to index.html, i18n.js or topics.mjs,
    with the local server running:   node tools/build-pages.mjs */
 import { createRequire } from 'module';
 import { readFileSync, writeFileSync, mkdirSync, readdirSync } from 'fs';
@@ -37,20 +36,10 @@ const org = { '@type': 'Organization', name: 'CBX Germany', url: SITE + '/', ema
 
 /* ---------- language versions ---------- */
 const versions = [
-  { from: 'index.html', lang: 'de', dir: 'de', htmlLang: 'de', back: '/', locale: 'de_DE',
-    title: 'Meta und TikTok Ads für den Start in Deutschland · CBX Germany',
-    description: 'Wir planen und steuern Meta und TikTok Ads für Konsumgütermarken, die in Deutschland und Europa starten. Mit Verkaufsmessung und Vorbereitung auf den Einzelhandel.',
-    alts: {
-      'Creator Sophie Hippe holds a face cream up to the camera': 'Creatorin Sophie Hippe hält eine Gesichtscreme in die Kamera',
-      'Two phones showing drink ads on Meta and TikTok': 'Zwei Smartphones mit Getränkeanzeigen auf Meta und TikTok',
-      'Creator Selina Berthold with a skincare bottle and text on screen': 'Creatorin Selina Berthold mit einem Pflegeprodukt und Texteinblendung',
-      'WhatsApp QR code for CBX Germany': 'WhatsApp QR Code von CBX Germany',
-    },
-    links: { '/meta-ads-agency-germany/': '#ads', '/tiktok-ads-agency-germany/': '#ads', '/germany-market-entry/': '#retail' } },
-  { from: 'asia.html', lang: 'zh', dir: 'zh', htmlLang: 'zh-CN', back: '/asia.html', locale: 'zh_CN',
-    title: '亚洲品牌进入欧洲市场与 Meta 广告投放 · CBX Germany',
-    description: 'CBX Germany 为进入欧洲的亚洲品牌投放 Meta 和 TikTok 广告。我们跟踪店铺销售额，验证市场需求，并帮助品牌为进入线下零售做好准备。',
-    alts: {}, links: {} },
+  { from: 'index.html', lang: 'zh', dir: 'zh', htmlLang: 'zh-CN', back: '/', locale: 'zh_CN',
+    title: '亚洲品牌的 Meta 广告与欧洲零售对接 · CBX Germany',
+    description: 'CBX Germany 为亚洲品牌在欧洲投放 Meta 广告，为您的网店带来客户，并为您对接德国、奥地利和瑞士的零售合作伙伴。',
+    alts: {}, links: { '/meta-ads-agency-germany/': '#ads', '/germany-market-entry/': '#network' } },
 ];
 
 const browser = await puppeteer.launch({ headless: true, executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe', args: ['--no-sandbox', '--lang=en-US'] });
@@ -67,8 +56,8 @@ for (const v of versions) {
     document.querySelectorAll('img[alt]').forEach(i => { if (alts[i.alt]) i.alt = alts[i.alt]; });
     document.querySelectorAll('a[href]').forEach(a => { const h = a.getAttribute('href'); if (links[h]) a.setAttribute('href', links[h]); });
     const t = document.querySelector('a[data-lang-toggle]'); t.setAttribute('href', back); t.setAttribute('hreflang', 'en');
-    const self = document.querySelectorAll('a[aria-current="page"]'); self.forEach(a => a.setAttribute('href', location.pathname.includes('asia') ? '/zh/' : '/de/'));
-    return [...before].filter(([e, h]) => e.isConnected && e.innerHTML === h).map(([, h]) => h.trim().slice(0, 90));
+    const self = document.querySelectorAll('a[aria-current="page"]'); self.forEach(a => a.setAttribute('href', '/zh/'));
+    return [...before].filter(([e, h]) => e.isConnected && e.innerHTML === h).map(([, h]) => h.trim());
   }, v);
   let html = await page.content();
   await page.close();
@@ -85,20 +74,20 @@ await browser.close();
 const home = absolute(read('index.html'));
 const cut = (a, b) => { const i = home.indexOf(a), j = home.indexOf(b, i); if (i < 0 || j < 0) throw new Error('missing ' + a); return home.slice(i, j + b.length); };
 const head = cut('<!DOCTYPE', '</head>')
-  .replace(/<script>try\{[\s\S]*?<\/script>\n?/, '').replace(/<link rel="alternate"[^>]*>\n?/g, '').replace(/<script src="\/i18n-de\.js"[^>]*><\/script>\n?/, '');
-const header = cut('<header', '</header>').replace(/ aria-current="page"/g, '').replace(/\s*<a class="(?:lang-toggle|region-switch)"[\s\S]*?<\/a>/g, '');
+  .replace(/<script>try\{[\s\S]*?<\/script>\n?/, '').replace(/<link rel="alternate"[^>]*>\n?/g, '').replace(/<script src="\/i18n\.js"[^>]*><\/script>\n?/, '');
+const header = cut('<header', '</header>').replace(/href="#(ads|retail)"/g, 'href="/#$1"').replace(/\s*<a class="(?:lang-toggle|region-switch)"[\s\S]*?<\/a>/g, '');
 const contact = cut('<section class="contact4', '</section>');
 const footer = cut('<footer', '</footer>').replace(/ aria-current="page"/g, '');
-const dialog = cut('<dialog class="modal" id="whatsapp"', '</dialog>');
+const dialog = cut('<dialog class="modal" id="wechat"', '</dialog>') + '\n\n' + cut('<dialog class="modal" id="whatsapp"', '</dialog>');
 const menu = `<div class="menu" id="menu">
-  <a href="/">Europe</a>
-  <a href="/asia.html">Asia</a>
+  <a href="/#options">What we do</a>
+  <a href="/#retail">Retail</a>
 ${topics.map(t => `  <a href="/${t.slug}/">${t.nav}</a>`).join('\n')}
   <a href="/creators.html">UGC creators</a>
   <a href="#contact">Contact</a>
   <div class="menu__foot">
     <span class="label">info@cbxgermany.de</span>
-    <span class="label">Made for Germany</span>
+    <span class="label">Asia to Europe</span>
   </div>
 </div>`;
 
@@ -144,7 +133,7 @@ ${dialog}
 }
 
 /* ---------- sitemap ---------- */
-const urls = ['/', '/de/', '/asia.html', '/zh/', ...topics.map(t => `/${t.slug}/`), '/creators.html',
+const urls = ['/', '/zh/', ...topics.map(t => `/${t.slug}/`), '/creators.html',
   ...readdirSync(join(ROOT, 'creators')).filter(f => f.endsWith('.html')).map(f => '/creators/' + f)];
 writeFileSync(join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
