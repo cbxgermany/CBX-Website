@@ -289,14 +289,22 @@
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let preview = true;
 
+  /* Showing a track while the film still loads can stall playback, so subtitles wait until it runs. */
+  let running = false;
   function captions() {
-    const german = document.documentElement.lang === 'de';
+    const german = running && document.documentElement.lang === 'de';
     for (const track of video.textTracks) {
       track.mode = german && track.language === 'de' ? 'showing' : 'disabled';
     }
   }
   captions();
   document.addEventListener('cbx:lang', captions);
+  video.addEventListener('timeupdate', function onTime() {
+    if (video.currentTime < 0.1) return;
+    video.removeEventListener('timeupdate', onTime);
+    running = true;
+    captions();
+  });
 
   function controls() {
     video.controls = !preview || video.paused;
