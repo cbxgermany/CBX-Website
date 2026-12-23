@@ -8,6 +8,72 @@
   var hasIO = 'IntersectionObserver' in window;
   var tr = function (s) { return window.CBX_I18N ? window.CBX_I18N.t(s) : s; };
 
+  /* ---------- videos arrive in small pieces, one after another ----------
+     On some connections a download from our host stops for good once more than about 60 KB are on their
+     way at once, and every image on the page then hangs with it. Small pieces get through.
+     credentials 'omit' makes browsers use a connection of its own, apart from the page's images. */
+  var PIECE = 60000;
+  var line = Promise.resolve();
+  var getPiece = function (url, from, tries, size) {
+    var stop = new AbortController();
+    var timer = setTimeout(function () { stop.abort(); }, 12000);
+    return fetch(url, { credentials: 'omit', headers: { Range: 'bytes=' + from + '-' + (Math.min(from + PIECE, size || Infinity) - 1) }, signal: stop.signal }).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      var total = r.status === 206 ? Number((r.headers.get('Content-Range') || '').split('/')[1]) : 0;
+      return r.blob().then(function (b) { clearTimeout(timer); return { blob: b, total: total || b.size }; });
+    }).catch(function (err) {
+      clearTimeout(timer);
+      if (tries > 1) return getPiece(url, from, tries - 1, size);
+      throw err;
+    });
+  };
+  var getFile = function (url, cancelled) {
+    var parts = [];
+    var size = 0;
+    var next = function (from) {
+      if (cancelled()) return null;
+      return getPiece(url, from, 3, size).then(function (p) {
+        size = p.total;
+        parts.push(p.blob);
+        return from + p.blob.size < p.total ? next(from + p.blob.size) : parts;
+      });
+    };
+    return next(0);
+  };
+  /* Resolves once the video can play. If the pieces fail, the video keeps its normal address. */
+  var loadVideo = function (video, url) {
+    if (video.cbxReady) return video.cbxReady;
+    var started = function () { return !video.paused || video.currentTime > 0; };
+    video.cbxReady = line.then(function () {
+      return getFile(url, started);
+    }).then(function (done) {
+      if (done && !started()) video.src = URL.createObjectURL(new Blob(done, { type: 'video/mp4' }));
+    }).catch(function () {});
+    line = video.cbxReady;
+    return video.cbxReady;
+  };
+  window.CBX_LOAD_VIDEO = loadVideo;
+
+  /* Pictures that are still missing after about three seconds on screen are fetched again the same way. */
+  var loaded = function (img) { return img.complete && img.naturalWidth > 0; };
+  setInterval(function () {
+    if (document.hidden) return;
+    document.querySelectorAll('img').forEach(function (img) {
+      if (img.cbxRescued || loaded(img) || !/^https?:/.test(img.src)) return;
+      var box = img.getBoundingClientRect();
+      if (!box.width || box.bottom < -200 || box.top > window.innerHeight + 200) { img.cbxWait = 0; return; }
+      img.cbxWait = (img.cbxWait || 0) + 1;
+      if (img.cbxWait < 3) return;
+      img.cbxRescued = true;
+      var url = img.src;
+      line = line.then(function () {
+        return getFile(url, function () { return loaded(img) || img.src !== url; });
+      }).then(function (done) {
+        if (done && img.src === url && !loaded(img)) img.src = URL.createObjectURL(new Blob(done, { type: done[0].type }));
+      }).catch(function () { img.cbxRescued = false; img.cbxWait = -10; });
+    });
+  }, 1000);
+
   /* ---------- mobile menu ---------- */
   var burger = document.querySelector('.burger');
   var menu = document.getElementById('menu');
@@ -92,11 +158,24 @@
 
   /* ---------- silent ad clips: play only while they are on screen ---------- */
   var clips = document.querySelectorAll('video[data-autoplay]');
+  /* their still pictures load when the visitor gets close, so they do not compete with the first screen */
+  var showPoster = function (v) { if (v.dataset.poster) v.poster = v.dataset.poster; };
+  if (hasIO) {
+    var posterIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { posterIO.unobserve(e.target); showPoster(e.target); } });
+    }, { rootMargin: '900px 0px' });
+    clips.forEach(function (v) { posterIO.observe(v); });
+  } else clips.forEach(showPoster);
   if (clips.length && hasIO && !reduceMotion) {
     var clipIO = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
-        if (e.isIntersecting) { var p = e.target.play(); if (p && p.catch) p.catch(function () {}); }
-        else e.target.pause();
+        var v = e.target;
+        v.cbxSeen = e.isIntersecting;
+        if (!e.isIntersecting) { v.pause(); return; }
+        loadVideo(v, v.currentSrc || v.src).then(function () {
+          if (!v.cbxSeen) return;
+          var p = v.play(); if (p && p.catch) p.catch(function () {});
+        });
       });
     }, { threshold: 0.2 });
     clips.forEach(function (v) { clipIO.observe(v); });
@@ -138,16 +217,25 @@
       return t.querySelector('video[src]');
     });
     if (!tiles.length) return;
+    var wanted = false;
     var playAll = function () {
-      tiles.forEach(function (t) {
+      wanted = true;
+      Promise.all(tiles.map(function (t) {
         var v = t.querySelector('video');
-        try { v.currentTime = 0; } catch (err) { /* metadata not loaded yet */ }
-        t.classList.add('is-playing');
-        var p = v.play();
-        if (p && p.catch) p.catch(function () { t.classList.remove('is-playing'); });
+        return loadVideo(v, v.src);
+      })).then(function () {
+        if (!wanted) return;
+        tiles.forEach(function (t) {
+          var v = t.querySelector('video');
+          try { v.currentTime = 0; } catch (err) { /* metadata not loaded yet */ }
+          t.classList.add('is-playing');
+          var p = v.play();
+          if (p && p.catch) p.catch(function () { t.classList.remove('is-playing'); });
+        });
       });
     };
     var stopAll = function () {
+      wanted = false;
       tiles.forEach(function (t) { t.querySelector('video').pause(); t.classList.remove('is-playing'); });
     };
     tiles.forEach(function (t) {
@@ -354,9 +442,17 @@
     if (reduced.matches && preview) video.pause();
   });
   controls();
-  /* The autoplay attribute starts the film even if this file never arrives. Here it is only called off. */
-  if (reduced.matches || navigator.connection?.saveData) {
-    video.autoplay = false;
-    video.pause();
-  } else autoplay();
+  /* The film waits for the page itself, then arrives in pieces. A tap on the controls before that plays it directly. */
+  if (!reduced.matches && !navigator.connection?.saveData) {
+    const phone = matchMedia('(max-width: 960px)').matches;
+    const url = [...video.querySelectorAll('source')].find((s) => phone === !!s.media).src;
+    let begun = false;
+    const begin = () => {
+      if (begun) return;
+      begun = true;
+      window.CBX_LOAD_VIDEO(video, url).then(() => { if (video.paused && preview) autoplay(); });
+    };
+    if (document.readyState === 'complete') begin();
+    else { addEventListener('load', begin); setTimeout(begin, 4000); }
+  }
 })();

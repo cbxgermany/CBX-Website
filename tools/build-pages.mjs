@@ -17,7 +17,7 @@ const LOCAL = 'http://localhost:3000';
 const SITE = 'https://www.cbxgermany.de';
 const read = f => readFileSync(join(ROOT, f), 'utf8').replace(/\r\n/g, '\n');
 const write = (dir, html) => { mkdirSync(join(ROOT, dir), { recursive: true }); writeFileSync(join(ROOT, dir, 'index.html'), html); console.log('built /' + dir + '/'); };
-const absolute = h => h.replace(/\b(href|src|poster|data-src)="(?!https?:|\/|#|mailto:|tel:|data:)/g, '$1="/');
+const absolute = h => h.replace(/\b(href|src|poster|data-src|data-poster)="(?!https?:|\/|#|mailto:|tel:|data:)/g, '$1="/');
 const NOTE = '<!-- Built by tools/build-pages.mjs. Do not edit here. -->';
 
 function setHead(html, { title, description, path, locale }) {
