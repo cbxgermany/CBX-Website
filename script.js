@@ -11,68 +11,87 @@
   /* ---------- videos arrive in small pieces, one after another ----------
      On some connections a download from our host stops for good once more than about 60 KB are on their
      way at once, and every image on the page then hangs with it. Small pieces get through.
+     Whatever is closest to the screen gets the next piece, so a clip in view never waits for one further away.
      credentials 'omit' makes browsers use a connection of its own, apart from the page's images. */
   var PIECE = 60000;
-  var line = Promise.resolve();
-  var getPiece = function (url, from, tries, size) {
+  /* 'no-store' matters for repeats: the browser cache would make them wait for the download that hangs. */
+  var getPiece = function (url, from, tries, size, fresh) {
     var stop = new AbortController();
-    var timer = setTimeout(function () { stop.abort(); }, 12000);
-    return fetch(url, { credentials: 'omit', headers: { Range: 'bytes=' + from + '-' + (Math.min(from + PIECE, size || Infinity) - 1) }, signal: stop.signal }).then(function (r) {
+    var timer = setTimeout(function () { stop.abort(); }, [15000, 8000, 4000][tries - 1]);
+    return fetch(url, { credentials: 'omit', cache: fresh ? 'no-store' : 'default', headers: { Range: 'bytes=' + from + '-' + (Math.min(from + PIECE, size || Infinity) - 1) }, signal: stop.signal }).then(function (r) {
       if (!r.ok) throw new Error('HTTP ' + r.status);
       var total = r.status === 206 ? Number((r.headers.get('Content-Range') || '').split('/')[1]) : 0;
       return r.blob().then(function (b) { clearTimeout(timer); return { blob: b, total: total || b.size }; });
     }).catch(function (err) {
       clearTimeout(timer);
-      if (tries > 1) return getPiece(url, from, tries - 1, size);
+      if (tries > 1) return getPiece(url, from, tries - 1, size, true);
       throw err;
     });
   };
-  var getFile = function (url, cancelled) {
-    var parts = [];
-    var size = 0;
-    var next = function (from) {
-      if (cancelled()) return null;
-      return getPiece(url, from, 3, size).then(function (p) {
-        size = p.total;
-        parts.push(p.blob);
-        return from + p.blob.size < p.total ? next(from + p.blob.size) : parts;
-      });
-    };
-    return next(0);
+  var jobs = [];
+  var busy = false;
+  var distance = function (el) {
+    var box = el.getBoundingClientRect();
+    if (!box.width) return Infinity;
+    var away = Math.max(box.top - window.innerHeight, -box.bottom);
+    if (away > 0) return away;
+    /* on screen: missing pictures first, then whatever is nearest to the middle */
+    return (el.tagName === 'IMG' ? -2 : -1) + Math.abs(box.top + box.height / 2 - window.innerHeight / 2) / 1e5;
+  };
+  var work = function () {
+    if (busy || !jobs.length) return;
+    var job = jobs[0];
+    var best = distance(job.el);
+    jobs.forEach(function (j) { var d = distance(j.el); if (d < best) { best = d; job = j; } });
+    var finish = function (settle, value) { jobs.splice(jobs.indexOf(job), 1); settle(value); };
+    if (job.cancelled()) { finish(job.resolve, null); work(); return; }
+    busy = true;
+    getPiece(job.url, job.from, 3, job.size, job.el.tagName === 'IMG').then(function (p) {
+      job.size = p.total;
+      job.parts.push(p.blob);
+      job.from += p.blob.size;
+      if (job.from >= p.total) finish(job.resolve, job.parts);
+    }).catch(function (err) { finish(job.reject, err); }).then(function () { busy = false; work(); });
+  };
+  var getFile = function (el, url, cancelled) {
+    return new Promise(function (resolve, reject) {
+      jobs.push({ el: el, url: url, cancelled: cancelled, from: 0, size: 0, parts: [], resolve: resolve, reject: reject });
+      work();
+    });
   };
   /* Resolves once the video can play. If the pieces fail, the video keeps its normal address. */
   var loadVideo = function (video, url) {
     if (video.cbxReady) return video.cbxReady;
     var started = function () { return !video.paused || video.currentTime > 0; };
-    video.cbxReady = line.then(function () {
-      return getFile(url, started);
-    }).then(function (done) {
+    video.cbxReady = getFile(video, url, started).then(function (done) {
       if (done && !started()) video.src = URL.createObjectURL(new Blob(done, { type: 'video/mp4' }));
     }).catch(function () {});
-    line = video.cbxReady;
     return video.cbxReady;
   };
   window.CBX_LOAD_VIDEO = loadVideo;
 
-  /* Pictures that are still missing after about three seconds on screen are fetched again the same way. */
+  /* Pictures that are still missing after about two seconds on screen are fetched again the same way.
+     Once that was needed, the connection is known to hang and the next pictures wait less
+     and are fetched before they scroll into view. */
+  var hangs = false;
   var loaded = function (img) { return img.complete && img.naturalWidth > 0; };
   setInterval(function () {
     if (document.hidden) return;
     document.querySelectorAll('img').forEach(function (img) {
       if (img.cbxRescued || loaded(img) || !/^https?:/.test(img.src)) return;
       var box = img.getBoundingClientRect();
-      if (!box.width || box.bottom < -200 || box.top > window.innerHeight + 200) { img.cbxWait = 0; return; }
+      if (!box.width || box.bottom < -200 || box.top > window.innerHeight + (hangs ? 1400 : 200)) { img.cbxWait = 0; return; }
       img.cbxWait = (img.cbxWait || 0) + 1;
-      if (img.cbxWait < 3) return;
+      if (img.cbxWait < (hangs ? 2 : 4)) return;
       img.cbxRescued = true;
       var url = img.src;
-      line = line.then(function () {
-        return getFile(url, function () { return loaded(img) || img.src !== url; });
-      }).then(function (done) {
-        if (done && img.src === url && !loaded(img)) img.src = URL.createObjectURL(new Blob(done, { type: done[0].type }));
-      }).catch(function () { img.cbxRescued = false; img.cbxWait = -10; });
+      getFile(img, url, function () { return loaded(img) || img.src !== url; }).then(function (done) {
+        if (!done || img.src !== url || loaded(img)) return;
+        hangs = true;
+        img.src = URL.createObjectURL(new Blob(done, { type: done[0].type }));
+      }).catch(function () { img.cbxRescued = false; img.cbxWait = -20; });
     });
-  }, 1000);
+  }, 500);
 
   /* ---------- mobile menu ---------- */
   var burger = document.querySelector('.burger');
@@ -156,6 +175,14 @@
     reveals.forEach(function (el) { io.observe(el); });
   }
 
+  /* clips start loading before they scroll into view, so they can play right away */
+  var loadAhead = function (els, load) {
+    var aheadIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { aheadIO.unobserve(e.target); load(e.target); } });
+    }, { rootMargin: '1400px 0px' });
+    els.forEach(function (el) { aheadIO.observe(el); });
+  };
+
   /* ---------- silent ad clips: play only while they are on screen ---------- */
   var clips = document.querySelectorAll('video[data-autoplay]');
   /* their still pictures load when the visitor gets close, so they do not compete with the first screen */
@@ -179,6 +206,7 @@
       });
     }, { threshold: 0.2 });
     clips.forEach(function (v) { clipIO.observe(v); });
+    loadAhead(clips, function (v) { loadVideo(v, v.currentSrc || v.src); });
   }
 
   /* ---------- ads: the campaign runs once through its four steps, then the visitor takes over ---------- */
@@ -210,7 +238,7 @@
     }
   }
 
-  /* ---------- creator videos: all videos of one creator start together when in view,
+  /* ---------- creator videos: each video of a creator starts as soon as it is loaded and in view,
      each one falls back to its photo when it ends, hover replays the set ---------- */
   document.querySelectorAll('[data-video-group]').forEach(function (group) {
     var tiles = Array.prototype.slice.call(group.querySelectorAll('.tile--video')).filter(function (t) {
@@ -220,13 +248,10 @@
     var wanted = false;
     var playAll = function () {
       wanted = true;
-      Promise.all(tiles.map(function (t) {
+      tiles.forEach(function (t) {
         var v = t.querySelector('video');
-        return loadVideo(v, v.src);
-      })).then(function () {
-        if (!wanted) return;
-        tiles.forEach(function (t) {
-          var v = t.querySelector('video');
+        loadVideo(v, v.src).then(function () {
+          if (!wanted || t.classList.contains('is-playing')) return;
           try { v.currentTime = 0; } catch (err) { /* metadata not loaded yet */ }
           t.classList.add('is-playing');
           var p = v.play();
@@ -249,6 +274,7 @@
     new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) { if (entry.isIntersecting) playAll(); else stopAll(); });
     }, { threshold: 0.45 }).observe(group);
+    loadAhead([group], function () { tiles.forEach(function (t) { var v = t.querySelector('video'); loadVideo(v, v.src); }); });
   });
 
   /* ---------- read more on long bios ---------- */

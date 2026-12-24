@@ -621,6 +621,8 @@ html:has(.lightbox[open]){overflow:hidden}
 .footer--compact{padding-top:0}
 .footer--compact .footer__bottom::before{content:none}
 .footer--v4{padding-top:clamp(56px,6vw,88px)}
+.footer--v4 .footer__top{flex-direction:row; align-items:center; gap:clamp(32px,8vw,120px)}
+.footer__route{flex:0 1 600px; min-width:0}
 .footer__top{display:flex; justify-content:space-between; align-items:center; gap:28px; padding-bottom:clamp(36px,4vw,56px)}
 .footer__legal{display:flex; flex-wrap:wrap; gap:20px}
 .footer__legal a{text-decoration:none; transition:color .2s var(--ease)}
