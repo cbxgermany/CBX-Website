@@ -18,7 +18,7 @@ export const topicsZh = [
     service: '德国 Meta 广告投放管理',
     h1: parts('德国 Meta ', '广告代理，', '助力品牌', '进入德国'),
     lead: '我们为您在德国策划、上线和管理 Facebook 和 Instagram 广告。广告账户始终归您所有，您每周都能看到每次购买的成本。',
-    media: '<img src="/images/web/sophia-poster-2.jpg" alt="达人 Sophie Hippe 向镜头展示一款面霜" width="466" height="583" fetchpriority="high">',
+    media: '<img src="/images/web/tile/meachy-primary.jpg" alt="达人 Meachy Wong 身穿灰色上衣的棚拍照" width="466" height="583" fetchpriority="high">',
     body: table('market', 'tone', parts('在德国投放广告', '有哪些不同'),
       '在本国有销量的广告，到了德国往往需要调整。花您的预算之前，我们会先检查以下几点。',
       ['方面', '我们关注什么', '我们怎么做'],
@@ -43,8 +43,7 @@ export const topicsZh = [
         ['单次购买成本', '广告花费除以购买次数。', '根据您的目标成本，决定广告是否继续投放。'],
         ['销售额', '广告带来的订单金额。', '哪些产品值得投入更多预算。'],
         ['广告支出回报率（ROAS）', '销售额除以广告花费。', '扣除产品成本后，广告是否盈利。'],
-      ],
-      '计算示例：如果扣除产品成本和运费后，净售价还剩 50%，ROAS 达到 2 才能盈亏平衡。如果只剩 40%，则需要达到 2.5。')
+      ])
     + faq([
         ['可以先用我们现有的视频吗？', '可以。我们会查看您的素材，并剪辑成适合德国市场的广告，包括文案和字幕。如果缺少素材，我们可以向<a href="/creators.html">达人网络</a>中的创作者下达拍摄需求。达人内容制作另行报价。'],
         ['广告费由谁支付？', '您通过自己的广告账户直接向 Meta 付款。我们的服务费另计，并在投放前书面约定。'],

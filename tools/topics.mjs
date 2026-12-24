@@ -53,7 +53,7 @@ export const topics = [
     service: 'Meta Ads management for Germany',
     h1: 'Meta Ads agency for brands entering Germany',
     lead: 'We plan, launch and manage your Facebook and Instagram ads in Germany. The ad account stays yours, and every week you see what each purchase cost.',
-    media: '<img src="/images/web/sophia-poster-2.jpg" alt="Creator Sophie Hippe holds a face cream up to the camera" width="466" height="583" fetchpriority="high">',
+    media: '<img src="/images/web/tile/meachy-primary.jpg" alt="Creator Meachy Wong, studio portrait in a grey top" width="466" height="583" fetchpriority="high">',
     body: table('market', 'tone', 'What changes when you advertise in Germany',
       'An ad that sells at home often needs work before it sells here. We check these points before we spend your budget.',
       ['Area', 'What we look at', 'What we do'],
@@ -78,8 +78,7 @@ export const topics = [
         ['Cost per purchase', 'Spend divided by purchases.', 'Whether the ad stays on, based on your target cost.'],
         ['Revenue', 'The value of the orders from your ads.', 'Which products deserve more budget.'],
         ['Return on ad spend', 'Revenue divided by spend.', 'Whether the campaign earns money after product cost.'],
-      ],
-      'Example calculation: if 50 percent of your net price is left after product cost and shipping, you need a return on ad spend of 2 to break even. With 40 percent you need 2.5.')
+      ])
     + faq([
         ['Can we start with our existing videos?', 'Yes. We review your material and edit it into ads for Germany, including copy and captions. If footage is missing, we can brief a creator from <a href="/creators.html">our network</a>. Creator production is quoted separately.'],
         ['Who pays for the ads?', 'You pay Meta directly through your own ad account. Our fee is separate and agreed in writing before launch.'],
@@ -94,7 +93,7 @@ export const topics = [
     title: 'Germany market entry for consumer brands · CBX Germany',
     description: 'What a consumer brand needs before its first sale in Germany: EU rules, packaging registration, shop, ads and retail, in the order we recommend.',
     service: 'Germany market entry for consumer brands',
-    h1: 'Germany market entry for consumer brands',
+    h1: 'Market entry for consumer brands in Germany',
     lead: 'Here is what your brand needs before the first sale in Germany and the order we recommend. We run the ads and introduce partners for the rest.',
     media: '',
     body: steps('Sell online first, then talk to retailers', 'A listing puts your product on a shelf. It does not make people look for it. That is why we start with your online shop.', [
