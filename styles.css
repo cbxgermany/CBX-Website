@@ -1065,6 +1065,7 @@ html[lang^="zh"] .display{font-weight:700}
 .thero__text{display:flex; flex-direction:column}
 .thero h1{font-size:clamp(38px,4.8vw,70px); font-weight:560; font-stretch:100%; letter-spacing:-.03em; line-height:1.08; max-width:15ch}
 .thero--text h1{max-width:16ch}
+.nb{white-space:nowrap}
 .thero .lead{margin-top:clamp(22px,2.4vw,34px); max-width:46ch}
 .thero .hero4__actions{margin-top:auto; padding-top:36px; align-items:center; gap:14px 28px}
 .thero__media{aspect-ratio:4/5; overflow:hidden; border-radius:var(--r-lg); background:#2F5657}

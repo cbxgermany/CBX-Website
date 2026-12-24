@@ -1,17 +1,18 @@
 /* Content of the search topic pages. Built by build-pages.mjs into /<slug>/index.html.
+   Chinese versions with the same slugs: topics-zh.mjs. Change both files together.
    Rules: English, no hyphens or dashes, no prices, no invented results. */
 
-const faq = (items, tone = 'tone') => `
+export const faq = (items, tone = 'tone', title = 'Questions brands ask us') => `
   <section class="faq section scene scene--${tone}" id="faq" aria-labelledby="faq-title">
     <div class="wrap faq__grid">
-      <h2 class="display" id="faq-title">Questions brands ask us</h2>
+      <h2 class="display" id="faq-title">${title}</h2>
       <div class="faq__list">
 ${items.map(([q, a]) => `        <details class="qa"><summary>${q}</summary><p>${a}</p></details>`).join('\n')}
       </div>
     </div>
   </section>`;
 
-const steps = (title, lead, items) => `
+export const steps = (title, lead, items) => `
   <section class="svc-sec section scene scene--base" id="services" aria-labelledby="services-title">
     <div class="wrap">
       <div class="sechead">
@@ -24,7 +25,7 @@ ${items.map(([t, p]) => `        <li class="svc__card"><h3 class="svc__title">${
     </div>
   </section>`;
 
-const table = (id, tone, title, lead, head, rows, note = '') => `
+export const table = (id, tone, title, lead, head, rows, note = '') => `
   <section class="section scene scene--${tone}" id="${id}" aria-labelledby="${id}-title">
     <div class="wrap">
       <div class="sechead">
@@ -40,7 +41,7 @@ ${rows.map(r => `          <tr><th scope="row">${r[0]}</th>${r.slice(1).map((c, 
     </div>
   </section>`;
 
-const src = (href, text) => `<a href="${href}" target="_blank" rel="noopener">${text}</a>`;
+export const src = (href, text) => `<a href="${href}" target="_blank" rel="noopener">${text}</a>`;
 
 export const topics = [
   {
